@@ -1,0 +1,84 @@
+{% extends 'shop/base.html' %}
+
+{% block title %}Добавить отзыв | ZOOMARKET{% endblock %}
+
+{% block content %}
+<!-- СТРАНИЦА ДОБАВЛЕНИЯ ОТЗЫВА -->
+<article>
+    <header>
+        <h2>✍️ Добавить отзыв</h2>
+        <p>
+            Поделитесь своим мнением о нашей работе
+        </p>
+    </header>
+    
+    <!-- ФОРМА ОТЗЫВА -->
+    <section>
+        <form method="post" id="review-form">
+            {% csrf_token %}
+            
+            <!-- ТОВАР -->
+            <div>
+                <label for="product">Товар (необязательно)</label>
+                <select name="product" id="product">
+                    <option value="">Выберите товар</option>
+                    {% for product in form.product.field.queryset %}
+                    <option value="{{ product.id }}">{{ product.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            
+            <!-- ОЦЕНКА (просто radio-кнопки) -->
+            <div>
+                <label>Оценка *</label>
+                <div>
+                    <label>
+                        <input type="radio" name="rating" value="1" required> 1
+                    </label>
+                    <label>
+                        <input type="radio" name="rating" value="2"> 2
+                    </label>
+                    <label>
+                        <input type="radio" name="rating" value="3"> 3
+                    </label>
+                    <label>
+                        <input type="radio" name="rating" value="4"> 4
+                    </label>
+                    <label>
+                        <input type="radio" name="rating" value="5" checked> 5
+                    </label>
+                </div>
+            </div>
+            
+            <!-- ТЕКСТ ОТЗЫВА -->
+            <div>
+                <label for="text">Текст отзыва *</label>
+                <textarea name="text" 
+                          id="text" 
+                          rows="5" 
+                          required
+                          minlength="10"
+                          maxlength="1000"
+                          placeholder="Расскажите о вашем опыте..."></textarea>
+            </div>
+            
+            <!-- КНОПКИ -->
+            <div style="margin-top: 20px;">
+                <button type="submit" class="btn">📨 Отправить</button>
+                <a href="{% url 'reviews' %}" class="btn btn-danger">Отмена</a>
+            </div>
+        </form>
+    </section>
+    
+    <!-- ИНФОРМАЦИЯ -->
+    <section style="margin-top: 30px;">
+        <h3>📋 Правила отзывов:</h3>
+        <ul>
+            <li>Отзыв должен быть содержательным</li>
+            <li>Запрещена нецензурная лексика</li>
+            <li>Отзыв проходит модерацию</li>
+        </ul>
+    </section>
+    
+</article>
+{% endblock %}

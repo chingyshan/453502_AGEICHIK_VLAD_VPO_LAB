@@ -1,0 +1,83 @@
+{% extends 'shop/base.html' %}
+
+{% block title %}FAQ | ZOOMARKET{% endblock %}
+
+{% block content %}
+<article>
+    <header>
+        <h2>Словарь терминов и понятий</h2>
+        <p>
+            Часто задаваемые вопросы и ответы на них
+        </p>
+    </header>
+    
+    {% if terms %}
+    <section>
+        {% for term in terms %}
+        <article class="card" 
+                 style="margin-bottom: 15px;"
+                 itemscope 
+                 itemtype="https://schema.org/Question">
+            
+            <details>
+                <summary >
+                    <span itemprop="name">{{ term.term }}</span>
+                </summary>
+                
+                <div style="margin-top: 10px; padding-left: 20px; border-left: 3px solid #1abc9c;"
+                     itemprop="acceptedAnswer" 
+                     itemscope 
+                     itemtype="https://schema.org/Answer">
+                    <p itemprop="text">{{ term.definition }}</p>
+                </div>
+            </details>
+            
+            <p style="color: #7f8c8d; font-size: 14px; margin-top: 10px;">
+                Добавлено: 
+                <time datetime="{{ term.added_at|date:'Y-m-d' }}">
+                    {{ term.added_at|date:"d/m/Y" }}
+                </time>
+            </p>
+            
+            {% if term.category %}
+            <p style="color: #7f8c8d; font-size: 14px;">
+                Категория: 
+                <a href="{% url 'catalog' %}?category={{ term.category.id }}">
+                    {{ term.category.name }}
+                </a>
+            </p>
+            {% endif %}
+        </article>
+        {% endfor %}
+    </section>
+    
+    {% else %}
+    <section>
+        <p>Вопросов пока нет.</p>
+        <p>Добавьте их через <a href="/admin/">админ-панель</a>.</p>
+    </section>
+    {% endif %}
+    
+    <section style="margin-top: 30px;">
+        <h3>📖 Словарь терминов</h3>
+        
+        <dl>
+            <dt><abbr title="ZOOMARKET">ZM</abbr></dt>
+            <dd>Сокращенное название компании ZOOMARKET</dd>
+            
+            <dt><abbr title="Белорусский рубль">BYN</abbr></dt>
+            <dd>Официальная валюта Республики Беларусь</dd>
+            
+            <dt><abbr title="Товарно-материальные ценности">ТМЦ</abbr></dt>
+            <dd>Товары, которые продает наша компания</dd>
+        </dl>
+    </section>
+    
+    <section style="margin-top: 30px;">
+        <nav aria-label="Навигация по FAQ">
+            <a href="{% url 'index' %}" class="btn">← На главную</a>
+            <a href="{% url 'contacts' %}" class="btn">Связаться с нами</a>
+        </nav>
+    </section>
+</article>
+{% endblock %}

@@ -1,0 +1,108 @@
+{% extends 'shop/base.html' %}
+
+{% block title %}Отзывы | ZOOMARKET{% endblock %}
+
+{% block content %}
+<!-- СТРАНИЦА ОТЗЫВОВ -->
+<article>
+    <header>
+        <h2>⭐ Отзывы</h2>
+        <p>
+            Что говорят наши клиенты о нас
+        </p>
+    </header>
+    
+    <!-- КНОПКА ДОБАВИТЬ ОТЗЫВ -->
+    <section style="margin-bottom: 30px;">
+        {% if user.is_authenticated %}
+        <a href="{% url 'add_review' %}" class="btn">✍️ Добавить отзыв</a>
+        {% else %}
+        <p>
+            Чтобы оставить отзыв, 
+            <a href="{% url 'login' %}">войдите</a> 
+            или 
+            <a href="{% url 'register_customer' %}">зарегистрируйтесь</a>.
+        </p>
+        {% endif %}
+    </section>
+    
+    <!-- СПИСОК ОТЗЫВОВ -->
+    {% if reviews %}
+    <section>
+        {% for review in reviews %}
+        <article class="card" 
+                 style="margin-bottom: 20px;"
+                 itemscope 
+                 itemtype="https://schema.org/Review">
+            
+            <!-- АВТОР И ОЦЕНКА -->
+            <header>
+                <h3 style="margin: 0;">
+                    <span itemprop="author">{{ review.author.username }}</span>
+                </h3>
+                
+                <!-- ОЦЕНКА ЗВЕЗДАМИ -->
+                <p style="margin: 5px 0;">
+                    <span itemprop="reviewRating" 
+                          itemscope 
+                          itemtype="https://schema.org/Rating">
+                        <span itemprop="ratingValue">{{ review.rating }}</span>
+                    </span>
+                    <!-- ЗВЕЗДЫ -->
+                    {% for i in "12345" %}
+                        {% if forloop.counter <= review.rating %}
+                            ★
+                        {% else %}
+                            ☆
+                        {% endif %}
+                    {% endfor %}
+                </p>
+            </header>
+            
+            <!-- ТЕКСТ ОТЗЫВА -->
+            <div itemprop="reviewBody" style="margin: 15px 0;">
+                <p>{{ review.text }}</p>
+            </div>
+            
+            <!-- ДАТА -->
+            <footer>
+                <p style="color: #7f8c8d; font-size: 14px;">
+                    <time datetime="{{ review.created_at|date:'Y-m-d' }}" 
+                          itemprop="datePublished">
+                        {{ review.created_at|date:"d/m/Y" }}
+                    </time>
+                </p>
+            </footer>
+            
+            <!-- КНОПКИ РЕДАКТИРОВАНИЯ (если автор) -->
+            {% if user == review.author or user.is_superuser %}
+            <div style="margin-top: 10px;">
+                <a href="{% url 'edit_review' review.id %}" class="btn">✏️ Редактировать</a>
+                <a href="{% url 'delete_review' review.id %}" 
+                   class="btn btn-danger"
+                   onclick="return confirm('Удалить отзыв?')">
+                    🗑️ Удалить
+                </a>
+            </div>
+            {% endif %}
+        </article>
+        {% endfor %}
+    </section>
+    
+    {% else %}
+    <!-- ЕСЛИ НЕТ ОТЗЫВОВ -->
+    <section>
+        <p>Отзывов пока нет.</p>
+        <p>Станьте первым, кто оставит отзыв!</p>
+    </section>
+    {% endif %}
+    
+    <!-- НАВИГАЦИЯ -->
+    <section style="margin-top: 30px;">
+        <nav aria-label="Навигация по отзывам">
+            <a href="{% url 'index' %}" class="btn">← На главную</a>
+        </nav>
+    </section>
+    
+</article>
+{% endblock %}

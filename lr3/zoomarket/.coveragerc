@@ -1,0 +1,22 @@
+[run]
+source = shop, zoomarket
+branch = True
+omit =
+    */migrations/*
+    */tests/*
+    */venv/*
+    manage.py
+    zoomarket/settings.py
+    zoomarket/wsgi.py
+    zoomarket/asgi.py
+    shop/apps.py
+    fill_test_data.py
+    add_10.py
+    add_default_images.py
+
+[report]
+show_missing = True
+skip_covered = False
+exclude_lines =
+    pragma: no cover
+    if __name__ == .__main__.:

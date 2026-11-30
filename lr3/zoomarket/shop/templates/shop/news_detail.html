@@ -1,0 +1,68 @@
+{% extends 'shop/base.html' %}
+
+{% block title %}{{ article.title }} | ZOOMARKET{% endblock %}
+
+{% block content %}
+<!-- ПОЛНАЯ СТАТЬЯ -->
+<article itemscope itemtype="https://schema.org/Article">
+    
+    <!-- ЗАГОЛОВОК -->
+    <header style="margin-bottom: 15px;">
+        <h2 itemprop="headline" style="margin: 0;">{{ article.title }}</h2>
+        <p style="margin: 5px 0 0 0; color: #7f8c8d; font-size: 14px;">
+            Опубликовано: 
+            <time datetime="{{ article.published_at|date:'Y-m-d' }}" 
+                  itemprop="datePublished">
+                {{ article.published_at|date:"d/m/Y" }}
+            </time>
+        </p>
+    </header>
+    
+    <!-- КАРТИНКА -->
+    {% if article.image %}
+    <figure style="margin: 0 0 15px 0;">
+        <img src="{{ article.image.url }}" 
+             alt="{{ article.title }}"
+             itemprop="image"
+             loading="lazy"
+             style="max-width: 100%; height: auto; border-radius: 8px;">
+        <figcaption style="margin-top: 5px; font-size: 14px;">Иллюстрация к статье</figcaption>
+    </figure>
+    {% endif %}
+    
+    <!-- КРАТКОЕ СОДЕРЖАНИЕ -->
+    <section>
+        <p itemprop="description" style="font-style: italic; color: #555; margin: 0 0 15px 0;">
+            {{ article.summary }}
+        </p>
+    </section>
+    
+    <!-- ПОЛНЫЙ ТЕКСТ -->
+    <section>
+        <div itemprop="articleBody">
+            {{ article.content|linebreaks }}
+        </div>
+    </section>
+    
+    <!-- СВЯЗАННАЯ КАТЕГОРИЯ -->
+    {% if article.related_category %}
+    <section style="margin-top: 15px;">
+        <p>
+            <strong>Категория:</strong> 
+            <a href="{% url 'catalog' %}?category={{ article.related_category.id }}">
+                {{ article.related_category.name }}
+            </a>
+        </p>
+    </section>
+    {% endif %}
+    
+    <!-- НАВИГАЦИЯ -->
+    <section style="margin-top: 20px; padding-top: 20px; border-top: 1px solid #eee;">
+        <nav aria-label="Навигация по статье">
+            <a href="{% url 'news' %}" class="btn">← Все новости</a>
+            <a href="{% url 'index' %}" class="btn">На главную</a>
+        </nav>
+    </section>
+    
+</article>
+{% endblock %}

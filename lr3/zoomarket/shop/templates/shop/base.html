@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ru" dir="ltr" translate="yes">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    
+    <meta name="description" content="ZOOMARKET - зоомагазин. Корма для животных, игрушки, аксессуары, клетки и многое другое. Доставка по Минску.">
+    <meta name="keywords" content="зоомагазин, корма для животных, игрушки для кошек, товары для собак, аксессуары для животных, ZOOMARKET">
+    <meta name="author" content="ZOOMARKET Team">
+    
+    
+    <meta property="og:title" content="ZOOMARKET - Зоомагазин">
+    <meta property="og:description" content="Все для ваших питомцев: корма, игрушки, аксессуары.">
+    <meta property="og:type" content="website">
+    
+    
+    <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%20100'%3E%3Ctext%20y='.9em'%20font-size='90'%3E%F0%9F%90%BE%3C/text%3E%3C/svg%3E">
+    
+    <title>{% block title %}ZOOMARKET - Зоомагазин{% endblock %}</title>
+    
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Arial, sans-serif; line-height: 1.6; background: #f9f9f9; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+        
+        header { background: #2c3e50; color: white; padding: 20px; text-align: center; border-radius: 0 0 10px 10px; }
+        header h1 { margin: 0; }
+        
+        nav { background: #34495e; padding: 10px; margin: 10px 0; border-radius: 5px; display: flex; flex-wrap: wrap; justify-content: center; gap: 5px; }
+        nav a { color: white; text-decoration: none; padding: 8px 15px; background: #2c3e50; border-radius: 3px; font-size: 14px; }
+        nav a:hover { background: #1abc9c; }
+        
+        main { background: white; padding: 20px; border-radius: 10px; min-height: 400px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        
+        footer { text-align: center; padding: 20px; margin-top: 20px; background: #2c3e50; color: white; border-radius: 10px 10px 0 0; }
+        
+        .messages { list-style: none; padding: 0; }
+        .messages li { padding: 10px; margin: 5px 0; border-radius: 3px; }
+        .messages .success { background: #d4edda; color: #155724; }
+        .messages .error { background: #f8d7da; color: #721c24; }
+        
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        th, td { border: 1px solid #ddd; padding: 10px; text-align: left; }
+        th { background: #34495e; color: white; }
+        tr:nth-child(even) { background: #f2f2f2; }
+        
+        .btn { display: inline-block; padding: 10px 20px; background: #1abc9c; color: white; text-decoration: none; border-radius: 5px; border: none; cursor: pointer; }
+        .btn:hover { background: #16a085; }
+        .btn-danger { background: #e74c3c; }
+        .btn-danger:hover { background: #c0392b; }
+        
+        input, select, textarea { width: 100%; padding: 10px; margin: 5px 0 15px; border: 1px solid #ddd; border-radius: 5px; }
+        label { font-weight: bold; }
+        
+        .card { border: 1px solid #ddd; padding: 15px; margin: 10px 0; border-radius: 5px; }
+        .user-info { background: #ecf0f1; padding: 10px; border-radius: 5px; margin-bottom: 20px; text-align: right; }
+        .user-info a { margin-left: 10px; }
+    </style>
+</head>
+<body spellcheck="true" data-theme="light" data-site="zoomarket">
+    <div class="container" data-page="base">
+    
+        <header>
+            <h1>🐾 ZOOMARKET — Зоомагазин</h1>
+        </header>
+
+        
+        <div class="user-info" data-user="{% if user.is_authenticated %}{{ user.username }}{% else %}guest{% endif %}">
+            {% if user.is_authenticated %}
+                👤 {{ user.username }}
+                {% if user.employee and user.employee.is_active %}
+                    | <a href="{% url 'employee_dashboard' %}" title="Личный кабинет сотрудника">Личный кабинет (сотрудник)</a>
+                {% elif user.customer %}
+                    | <a href="{% url 'customer_dashboard' %}" title="Личный кабинет покупателя">Личный кабинет (покупатель)</a>
+                    | <a href="{% url 'cart' %}" title="Перейти в корзину">🛒 Корзина</a>
+                {% endif %}
+                | <form method="post" action="{% url 'logout' %}" style="display: inline;">
+                    {% csrf_token %}
+                    <button type="submit" style="background: none; border: none; color: #1abc9c; cursor: pointer; text-decoration: underline; padding: 0; font: inherit;">
+                        Выйти
+                    </button>
+                </form>
+            {% else %}
+                <a href="{% url 'login' %}" title="Войти в аккаунт">Войти</a>
+                | <a href="{% url 'register_customer' %}" title="Зарегистрироваться">Регистрация</a>
+            {% endif %}
+        </div>
+
+        
+        <nav aria-label="Основная навигация" id="main-nav">
+            <a href="{% url 'index' %}" accesskey="1" title="Главная страница (Alt+1)">Главная</a>
+            <a href="{% url 'about' %}" accesskey="2" title="О компании (Alt+2)">О компании</a>
+            <a href="{% url 'catalog' %}" accesskey="3" title="Каталог товаров (Alt+3)">Каталог</a>
+            <a href="{% url 'cart' %}" title="Корзина">Корзина</a>
+            <a href="{% url 'news' %}" title="Новости">Новости</a>
+            <a href="{% url 'faq' %}" title="Часто задаваемые вопросы">FAQ</a>
+            <a href="{% url 'contacts' %}" title="Контакты">Контакты</a>
+            <a href="{% url 'vacancies' %}" title="Вакансии">Вакансии</a>
+            <a href="{% url 'reviews' %}" title="Отзывы">Отзывы</a>
+            <a href="{% url 'promo_codes' %}" title="Промокоды">Промокоды</a>
+            <a href="{% url 'statistics' %}" title="Статистика">Статистика</a>
+            <a href="{% url 'currency_rates' %}" title="Курсы валют">Курсы валют</a>
+            <a href="{% url 'weather' %}" title="Погода">Погода</a>
+            <a href="{% url 'privacy' %}" title="Политика конфиденциальности">Политика</a>
+            <a href="{% url 'calendar' %}" title="Календарь">Календарь</a>
+        </nav>
+
+        
+        <main id="main-content" tabindex="-1">
+            {% if messages %}
+            <ul class="messages" role="alert">
+                {% for message in messages %}
+                <li class="{{ message.tags }}">{{ message }}</li>
+                {% endfor %}
+            </ul>
+            {% endif %}
+
+            {% block content %}
+            {% endblock %}
+        </main>
+
+        
+        <footer>
+            <p>© {% now "Y" %} ZOOMARKET. Все права защищены.</p>
+            <p>Текущая дата: <time datetime="{% now 'Y-m-d' %}">{% now "d/m/Y" %}</time></p>
+            <p>
+                <abbr title="Общество с ограниченной ответственностью">ООО</abbr> "ZOOMARKET"
+                | <a href="{% url 'privacy' %}" title="Политика конфиденциальности">Политика конфиденциальности</a>
+            </p>
+        </footer>
+    </div>
+</body>
+</html>

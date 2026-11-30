@@ -1,0 +1,242 @@
+{% extends 'shop/base.html' %}
+
+{% block title %}{{ product.name }} | ZOOMARKET{% endblock %}
+
+{% block content %}
+<!-- СТРАНИЦА ТОВАРА С МИКРОДАННЫМИ -->
+<article itemscope 
+         itemtype="https://schema.org/Product"
+         data-product-id="{{ product.id }}"
+         data-category="{{ product.category.name }}"
+         data-price="{{ product.current_price }}"
+         data-stock="{{ product.stock }}">
+    
+    <!-- ЗАГОЛОВОК -->
+    <header>
+        <h2 itemprop="name" 
+            translate="no"
+            contenteditable="false">
+            {{ product.name }}
+        </h2>
+        <p>
+            Артикул: <strong itemprop="sku" translate="no">{{ product.article }}</strong>
+        </p>
+    </header>
+    
+    <!-- ОСНОВНАЯ ИНФОРМАЦИЯ -->
+    <section class="product-info" style="display: flex; gap: 30px; flex-wrap: wrap;">
+        
+        <!-- ИЗОБРАЖЕНИЕ ТОВАРА -->
+        <figure style="flex: 0 0 300px; margin: 0;">
+            {% if product.image %}
+            <img src="{{ product.image.url }}" 
+                 alt="Фото {{ product.name }}"
+                 itemprop="image"
+                 loading="lazy"
+                 style="width: 100%; height: auto; border-radius: 8px; object-fit: cover;">
+            {% else %}
+            <div style="width: 100%; height: 300px; background: #ecf0f1; display: flex; align-items: center; justify-content: center; border-radius: 8px;">
+                <span style="font-size: 64px;">🐾</span>
+            </div>
+            {% endif %}
+            <figcaption>Товар: {{ product.name }}</figcaption>
+        </figure>
+        
+        <!-- ИНФОРМАЦИЯ О ТОВАРЕ -->
+        <div style="flex: 1; min-width: 250px;">
+            <dl>
+                <dt><strong>Категория:</strong></dt>
+                <dd>
+                    <a href="{% url 'catalog' %}?category={{ product.category.id }}" 
+                       itemprop="category"
+                       title="Перейти в категорию">
+                        {{ product.category.name }}
+                    </a>
+                </dd>
+                
+                <dt><strong>Артикул:</strong></dt>
+                <dd translate="no">{{ product.article }}</dd>
+                
+                <dt><strong>Цена:</strong></dt>
+                <dd>
+                    <span itemprop="offers" itemscope itemtype="https://schema.org/Offer">
+                        <span itemprop="price" style="font-size: 24px; color: #e67e22; font-weight: bold;">
+                            {{ product.current_price }}
+                        </span>
+                        <span itemprop="priceCurrency" content="BYN">BYN</span>
+                    </span>
+                </dd>
+                
+                <dt><strong>Наличие:</strong></dt>
+                <dd>
+                    {% if product.stock > 0 %}
+                        <span itemprop="availability" content="https://schema.org/InStock">
+                            <span style="color: #27ae60;">✓ В наличии</span> ({{ product.stock }} шт.)
+                        </span>
+                    {% else %}
+                        <span itemprop="availability" content="https://schema.org/OutOfStock">
+                            <span style="color: #e74c3c;">✗ Нет в наличии</span>
+                        </span>
+                    {% endif %}
+                </dd>
+            </dl>
+            
+            <!-- КНОПКА ДОБАВИТЬ В КОРЗИНУ -->
+            <div style="margin-top: 20px;">
+                {% if user.is_authenticated and user.customer %}
+                    {% if product.stock > 0 %}
+                    <a href="{% url 'add_to_cart' product.id %}" 
+                       class="btn" 
+                       style="font-size: 18px; padding: 15px 30px;"
+                       title="Добавить товар в корзину">
+                        🛒 Добавить в корзину
+                    </a>
+                    {% else %}
+                    <button class="btn" disabled style="background: #95a5a6; cursor: not-allowed;">
+                        Нет в наличии
+                    </button>
+                    {% endif %}
+                {% elif not user.is_authenticated %}
+                <a href="{% url 'login' %}" class="btn" title="Войти для покупки">Войти для покупки</a>
+                {% endif %}
+            </div>
+        </div>
+    </section>
+    
+    <!-- ОПИСАНИЕ ТОВАРА -->
+    <section style="margin-top: 30px;">
+        <h3>📋 Описание товара</h3>
+        <div itemprop="description" class="card" spellcheck="true">
+            {% if product.description %}
+                <p>{{ product.description|linebreaks }}</p>
+            {% else %}
+                <p>Описание товара временно отсутствует.</p>
+            {% endif %}
+        </div>
+    </section>
+    
+    <!-- ХАРАКТЕРИСТИКИ -->
+    <section style="margin-top: 30px;">
+        <h3>📊 Характеристики</h3>
+        
+        <!-- ТАБЛИЦА С HEADERS -->
+        <table>
+            <caption>Характеристики товара {{ product.name }}</caption>
+            <thead>
+                <tr>
+                    <th id="char" scope="col">Характеристика</th>
+                    <th id="value" scope="col">Значение</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td headers="char"><strong>Артикул</strong></td>
+                    <td headers="value" translate="no">{{ product.article }}</td>
+                </tr>
+                <tr>
+                    <td headers="char"><strong>Категория</strong></td>
+                    <td headers="value">{{ product.category.name }}</td>
+                </tr>
+                <tr>
+                    <td headers="char"><strong>Базовая цена</strong></td>
+                    <td headers="value">{{ product.base_price }} BYN</td>
+                </tr>
+                <tr>
+                    <td headers="char"><strong>Текущая цена</strong></td>
+                    <td headers="value">{{ product.current_price }} BYN</td>
+                </tr>
+                <tr>
+                    <td headers="char"><strong>На складе</strong></td>
+                    <td headers="value">{{ product.stock }} шт.</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+    
+    <!-- ПОСЛЕДНИЕ ПОСТАВКИ -->
+    <section style="margin-top: 30px;">
+        <h3>📦 Последние поставки</h3>
+        
+        {% if supplies %}
+        <table>
+            <caption>История поставок товара</caption>
+            <thead>
+                <tr>
+                    <th id="supplier" scope="col">Поставщик</th>
+                    <th id="quantity" scope="col">Количество</th>
+                    <th id="price" scope="col">Цена</th>
+                    <th id="date" scope="col">Дата</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for supply in supplies %}
+                <tr>
+                    <td headers="supplier">{{ supply.supplier.name }}</td>
+                    <td headers="quantity">{{ supply.quantity }} шт.</td>
+                    <td headers="price">{{ supply.price_at_supply }} BYN</td>
+                    <td headers="date">
+                        <time datetime="{{ supply.supply_date|date:'Y-m-d' }}">
+                            {{ supply.supply_date|date:"d/m/Y" }}
+                        </time>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p>Информация о поставках отсутствует.</p>
+        {% endif %}
+    </section>
+    
+    <!-- ОТЗЫВЫ О ТОВАРЕ -->
+    <section style="margin-top: 30px;">
+        <h3>⭐ Отзывы о товаре</h3>
+        
+        {% if reviews %}
+        <div itemscope itemtype="https://schema.org/AggregateRating">
+            <p>
+                Средняя оценка: 
+                <strong>{{ reviews|length }} отзывов</strong>
+            </p>
+        </div>
+        
+        {% for review in reviews %}
+        <article class="card" 
+                 itemscope 
+                 itemtype="https://schema.org/Review"
+                 data-review-id="{{ review.id }}">
+            <p>
+                <strong itemprop="author" translate="no">{{ review.author.username }}</strong>
+                — 
+                <span itemprop="reviewRating" 
+                      itemscope 
+                      itemtype="https://schema.org/Rating">
+                    <span itemprop="ratingValue">{{ review.rating }}</span>★
+                </span>
+            </p>
+            <p itemprop="reviewBody" spellcheck="true">{{ review.text }}</p>
+            <small>
+                <time datetime="{{ review.created_at|date:'Y-m-d' }}" 
+                      itemprop="datePublished">
+                    {{ review.created_at|date:"d/m/Y" }}
+                </time>
+            </small>
+        </article>
+        {% endfor %}
+        {% else %}
+        <p>Отзывов пока нет. <a href="{% url 'add_review' %}">Оставьте первый отзыв!</a></p>
+        {% endif %}
+    </section>
+    
+    <!-- НАВИГАЦИЯ -->
+    <section style="margin-top: 30px;">
+        <nav aria-label="Навигация по товару">
+            <a href="{% url 'catalog' %}" class="btn" title="Назад в каталог">← Назад в каталог</a>
+            {% if user.is_authenticated and user.customer %}
+            <a href="{% url 'cart' %}" class="btn" title="Перейти в корзину">🛒 Перейти в корзину</a>
+            {% endif %}
+        </nav>
+    </section>
+    
+</article>
+{% endblock %}

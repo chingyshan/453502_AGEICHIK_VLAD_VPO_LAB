@@ -1,0 +1,55 @@
+{% extends 'shop/base.html' %}
+{% block title %}Статистика | ZOOMARKET{% endblock %}
+{% block content %}
+<h2>📊 Статистика магазина</h2>
+
+<div class="card">
+    <h3>💰 Общая выручка: {{ total_revenue|floatformat:2 }} BYN</h3>
+    <p>Всего продаж: {{ sales_stats.total_count|default:0 }}</p>
+    <p>Средний чек: {{ sales_stats.avg_amount|floatformat:2|default:0 }} BYN</p>
+</div>
+
+<h3>📊 Графики:</h3>
+
+<div style="display: flex; gap: 20px; flex-wrap: wrap;">
+    {% if chart1 %}
+    <div class="card" style="flex: 1; min-width: 400px; text-align: center;">
+        <h4>Распределение товаров по категориям</h4>
+        <img src="data:image/png;base64,{{ chart1 }}" alt="График категорий" style="max-width: 100%;">
+    </div>
+    {% endif %}
+    
+    {% if chart2 %}
+    <div class="card" style="flex: 1; min-width: 400px; text-align: center;">
+        <h4>Топ-5 популярных товаров</h4>
+        <img src="data:image/png;base64,{{ chart2 }}" alt="График продаж" style="max-width: 100%;">
+    </div>
+    {% endif %}
+</div>
+
+<h3>Товары по категориям:</h3>
+<table>
+    <tr><th>Категория</th><th>Количество товаров</th></tr>
+    {% for cat in products_by_category %}
+    <tr><td>{{ cat.name }}</td><td>{{ cat.product_count }}</td></tr>
+    {% endfor %}
+</table>
+
+<h3>Самые популярные товары:</h3>
+<ol>
+    {% for product in popular_products %}
+    <li>{{ product.name }} — {{ product.sales_count }} продаж</li>
+    {% endfor %}
+</ol>
+
+<h3>Клиенты (по алфавиту):</h3>
+<table>
+    <tr><th>Клиент</th><th>Сумма покупок</th></tr>
+    {% for customer in customers_sales %}
+    <tr>
+        <td>{{ customer.user.get_full_name|default:customer.user.username }}</td>
+        <td>{{ customer.total_sales|default:0|floatformat:2 }} BYN</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}
