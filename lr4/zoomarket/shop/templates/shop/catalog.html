@@ -1,0 +1,55 @@
+{% extends 'shop/base.html' %}
+{% block title %}Каталог | ZOOMARKET{% endblock %}
+{% block content %}
+<h2>🛍️ Каталог товаров</h2>
+
+<form method="get" style="margin-bottom: 20px;">
+    <input type="text" name="search" placeholder="Поиск по названию или артикулу..." value="{{ search_query|default:'' }}">
+    <select name="category">
+        <option value="">Все категории</option>
+        {% for cat in categories %}
+            <option value="{{ cat.id }}" {% if selected_category == cat.id|stringformat:"s" %}selected{% endif %}>{{ cat.name }}</option>
+        {% endfor %}
+    </select>
+    <input type="number" name="min_price" placeholder="Цена от" value="{{ min_price|default:'' }}" step="0.01">
+    <input type="number" name="max_price" placeholder="Цена до" value="{{ max_price|default:'' }}" step="0.01">
+    <select name="sort">
+        <option value="name" {% if sort_by == 'name' %}selected{% endif %}>По названию</option>
+        <option value="price_asc" {% if sort_by == 'price_asc' %}selected{% endif %}>Цена ↑</option>
+        <option value="price_desc" {% if sort_by == 'price_desc' %}selected{% endif %}>Цена ↓</option>
+    </select>
+    <button type="submit" class="btn">🔍 Найти</button>
+</form>
+
+<table>
+    <thead>
+        <tr>
+            <th>Артикул</th>
+            <th>Название</th>
+            <th>Категория</th>
+            <th>Цена</th>
+            <th>В наличии</th>
+            <th>Действие</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for product in products %}
+        <tr>
+            <td>{{ product.article }}</td>
+            <td><a href="{% url 'product_detail' product.id %}">{{ product.name }}</a></td>
+            <td>{{ product.category.name }}</td>
+            <td>{{ product.current_price }} BYN</td>
+            <td>{{ product.stock }} шт.</td>
+            <td>
+                {% if user.is_authenticated and user.customer %}
+                    <a href="{% url 'add_to_cart' product.id %}" class="btn">В корзину</a>
+                    
+                {% endif %}
+            </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="6">Товары не найдены.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

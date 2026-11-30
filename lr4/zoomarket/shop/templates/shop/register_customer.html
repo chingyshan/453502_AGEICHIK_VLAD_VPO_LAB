@@ -1,0 +1,15 @@
+{% extends 'shop/base.html' %}
+{% block title %}Регистрация | ZOOMARKET{% endblock %}
+{% block content %}
+<h2>📝 Регистрация покупателя</h2>
+
+<form method="post">
+    {% csrf_token %}
+    
+    {{ form.as_p }}  <!-- Покажет username, email, password1, password2, phone, address, birth_date -->
+    
+    <button type="submit" class="btn">Зарегистрироваться</button>
+</form>
+
+<p>Уже есть аккаунт? <a href="{% url 'login' %}">Войти</a></p>
+{% endblock %}

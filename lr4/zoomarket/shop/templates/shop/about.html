@@ -1,0 +1,263 @@
+{% extends 'shop/base.html' %}
+
+{% block title %}О компании | ZOOMARKET{% endblock %}
+
+{% block content %}
+<article itemscope 
+         itemtype="https://schema.org/Organization"
+         data-company="{{ company.name|default:'ZOOMARKET' }}"
+         data-founded="{{ company.founded_year|default:'2015' }}">
+    
+    <header>
+        <h2 itemprop="name" translate="no">О компании {{ company.name|default:"ZOOMARKET" }}</h2>
+        
+        {% if company.logo %}
+        <figure>
+            <img src="{{ company.logo.url }}" 
+                 alt="Логотип компании {{ company.name|default:'ZOOMARKET' }}"
+                 itemprop="logo"
+                 loading="lazy"
+                 style="max-width: 200px; height: auto;">
+            <figcaption>Официальный логотип компании</figcaption>
+        </figure>
+        {% endif %}
+    </header>
+    
+    <section id="info">
+        <h3>📋 Информация о компании</h3>
+        
+        <dl>
+            <dt>Название компании:</dt>
+            <dd itemprop="legalName" translate="no">{{ company.name|default:"ZOOMARKET" }}</dd>
+            
+            <dt>Год основания:</dt>
+            <dd>
+                <time datetime="{{ company.founded_year|default:'2015' }}">{{ company.founded_year|default:"2015" }}</time> год
+            </dd>
+            
+            <dt>Сфера деятельности:</dt>
+            <dd>Продажа зоотоваров, кормов, аксессуаров для домашних животных</dd>
+        </dl>
+        
+        <p itemprop="description" spellcheck="true">{{ company.description|default:"ZOOMARKET - это современный зоомагазин, который заботится о ваших питомцах." }}</p>
+        
+        <blockquote>
+            <p>"Мы в ответе за тех, кого приручили"</p>
+            <cite>— Антуан де Сент-Экзюпери, «Маленький принц»</cite>
+        </blockquote>
+        
+        <div contenteditable="true" 
+             style="border: 1px dashed #1abc9c; padding: 10px; margin: 15px 0; border-radius: 5px;"
+             title="Этот текст можно редактировать (contenteditable)"
+             spellcheck="true">
+            ✏️ Попробуйте отредактировать этот текст — он редактируемый (contenteditable)
+        </div>
+        
+        <div draggable="true" 
+             style="cursor: move; padding: 10px; background: #f0f0f0; border-radius: 5px; margin: 15px 0;"
+             title="Перетащите меня (draggable)"
+             data-drag="true">
+            🐾 Перетащи меня мышкой (draggable)
+        </div>
+    </section>
+    
+    <section id="video">
+        <h3>🎥 Видео о компании</h3>
+        <figure>
+            {% if company.video_url %}
+            <iframe width="560" 
+                    height="315" 
+                    src="{{ company.video_url }}" 
+                    title="Видео о компании {{ company.name|default:'ZOOMARKET' }}"
+                    frameborder="0" 
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                    allowfullscreen>
+            </iframe>
+            {% else %}
+            <iframe width="560" 
+                    height="315" 
+                    src="https://www.youtube.com/embed/dQw4w9WgXcQ" 
+                    title="Видео о компании (пример)"
+                    frameborder="0" 
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                    allowfullscreen>
+            </iframe>
+            {% endif %}
+            <figcaption>Презентационный ролик компании</figcaption>
+        </figure>
+    </section>
+    
+    <section id="history">
+        <h3>📅 История компании</h3>
+        
+        {% if company_history %}
+        <table>
+            <caption>История развития компании по годам</caption>
+            <thead>
+                <tr>
+                    <th id="year" scope="col">Год</th>
+                    <th id="event" scope="col">Событие</th>
+                    <th id="description" scope="col">Описание</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for event in company_history %}
+                <tr data-year="{{ event.year }}">
+                    <td headers="year">
+                        <time datetime="{{ event.year }}">{{ event.year }}</time>
+                    </td>
+                    <td headers="event"><strong>{{ event.title }}</strong></td>
+                    <td headers="description">{{ event.description }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p>История компании будет добавлена позже.</p>
+        {% endif %}
+    </section>
+    
+    <section id="requisites">
+        <h3>📄 Реквизиты</h3>
+        
+        {% if company.requisites %}
+        <div class="card">
+            {{ company.requisites|linebreaks }}
+        </div>
+        {% else %}
+        <ul>
+            <li>
+                <abbr title="Общество с ограниченной ответственностью">ООО</abbr> "ZOOMARKET"
+            </li>
+            <li>
+                <abbr title="Учетный номер плательщика">УНП</abbr>: 123456789
+            </li>
+            <li>
+                <abbr title="Банковский идентификационный код">БИК</abbr>: ABLTBY22
+            </li>
+        </ul>
+        {% endif %}
+    </section>
+    
+    <section id="certificate">
+        <h3>📜 Сертификат</h3>
+        
+        <div class="card">
+            <h4>СЕРТИФИКАТ СООТВЕТСТВИЯ</h4>
+            
+            {% if company.certificate_number %}
+            <p><strong>Номер:</strong> {{ company.certificate_number }}</p>
+            
+            {% if company.certificate_issued_date %}
+            <p><strong>Дата выдачи:</strong> 
+                <time datetime="{{ company.certificate_issued_date|date:'Y-m-d' }}">
+                    {{ company.certificate_issued_date|date:"d/m/Y" }}
+                </time>
+            </p>
+            {% endif %}
+            
+            {% if company.certificate_expiry_date %}
+            <p><strong>Срок действия:</strong> 
+                <time datetime="{{ company.certificate_expiry_date|date:'Y-m-d' }}">
+                    {{ company.certificate_expiry_date|date:"d/m/Y" }}
+                </time>
+            </p>
+            {% endif %}
+            
+            {% if company.certificate_text %}
+            <p><strong>Настоящий сертификат удостоверяет:</strong></p>
+            <p>{{ company.certificate_text }}</p>
+            {% endif %}
+            
+            {% else %}
+            <p><strong>Номер:</strong> BY/112 05.01.003 12345</p>
+            <p><strong>Дата выдачи:</strong> <time datetime="2024-01-15">15/01/2024</time></p>
+            <p><strong>Срок действия:</strong> <time datetime="2027-01-15">15/01/2027</time></p>
+            <p><strong>Настоящий сертификат удостоверяет:</strong></p>
+            <p>Компания ZOOMARKET соответствует требованиям стандартов качества и безопасности при продаже товаров для животных.</p>
+            {% endif %}
+            
+            <p><strong>Орган по сертификации:</strong> Белорусский государственный институт стандартизации и сертификации</p>
+        </div>
+    </section>
+    
+    <section id="audio">
+        <h3>🎵 Аудио-приветствие</h3>
+        <figure>
+            <audio controls>
+                <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+                Ваш браузер не поддерживает аудио-элемент.
+            </audio>
+            <figcaption>Пример аудио-файла (SoundHelix)</figcaption>
+        </figure>
+    </section>
+    
+    <section id="poem">
+        <h3>📝 Наш девиз в стихах</h3>
+        
+        <h4>С фиксированным переводом строк:</h4>
+        <pre>
+Мы любим животных всей душой,
+И каждый питомец для нас — герой.
+Заботимся мы о братьях меньших,
+И рады помочь в делах домашних.
+        </pre>
+        
+        <h4>С потенциальным переводом строк:</h4>
+        <p>
+            Мы любим животных всей душой,<br>
+            И каждый питомец для нас — герой.<br>
+            Заботимся мы о братьях меньших,<br>
+            И рады помочь в делах домашних.
+        </p>
+    </section>
+    
+    <section id="code">
+        <h3>💻 Техническая информация</h3>
+        <p>Пример листинга кода (используется в нашей системе):</p>
+        <pre><code>def welcome_message():
+    """Функция приветствия"""
+    print("Добро пожаловать в ZOOMARKET!")
+    print("Мы рады видеть вас и ваших питомцев!")
+    
+    return "Удачных покупок!"</code></pre>
+    </section>
+    
+    <section>
+        <h3>🔗 Полезные ссылки</h3>
+        
+        <ul>
+            <li><a href="{% url 'catalog' %}" title="Перейти в каталог товаров">Каталог товаров</a></li>
+            <li><a href="{% url 'news' %}" title="Новости компании">Новости</a></li>
+            <li><a href="{% url 'contacts' %}" title="Контактная информация">Контакты</a></li>
+            
+            <li>
+                <a href="{% url 'privacy' %}" download="privacy_policy.html" title="Скачать политику">
+                    📄 Скачать политику конфиденциальности
+                </a>
+            </li>
+            
+            <li>
+                <a href="https://www.google.com" target="_blank" rel="noopener noreferrer" title="Внешняя ссылка">
+                    Внешняя ссылка (откроется в новой вкладке)
+                </a>
+            </li>
+        </ul>
+    </section>
+    
+    <section>
+        <h3>📑 Навигация по странице</h3>
+        <nav class="vertical-nav" aria-label="Навигация по странице">
+            <a href="#info" accesskey="i" title="Информация (Alt+I)">ℹ️ Информация</a>
+            <a href="#video" accesskey="v" title="Видео (Alt+V)">🎥 Видео</a>
+            <a href="#history" accesskey="h" title="История (Alt+H)">📅 История</a>
+            <a href="#requisites" accesskey="r" title="Реквизиты (Alt+R)">📄 Реквизиты</a>
+            <a href="#certificate" accesskey="c" title="Сертификат (Alt+C)">📜 Сертификат</a>
+            <a href="#audio" accesskey="a" title="Аудио (Alt+A)">🎵 Аудио</a>
+            <a href="#poem" accesskey="p" title="Стихи (Alt+P)">📝 Стихи</a>
+            <a href="#code" accesskey="k" title="Код (Alt+K)">💻 Код</a>
+        </nav>
+    </section>
+    
+</article>
+{% endblock %}

@@ -1,0 +1,105 @@
+{% extends 'shop/base.html' %}
+
+{% block title %}Вакансии | ZOOMARKET{% endblock %}
+
+{% block content %}
+<article>
+    <header>
+        <h2>💼 Вакансии</h2>
+        <p>
+            Присоединяйтесь к нашей команде!
+        </p>
+    </header>
+    
+    {% if vacancies %}
+    <section>
+        {% for vacancy in vacancies %}
+        <article class="card" 
+                 style="margin-bottom: 20px;"
+                 itemscope 
+                 itemtype="https://schema.org/JobPosting">
+            
+            <h3 itemprop="title" style="color: #2c3e50;">
+                {{ vacancy.title }}
+            </h3>
+            
+{% if vacancy.salary %}
+<p style="color: #1abc9c; font-weight: bold;">
+    💰 Зарплата: 
+    <span itemprop="baseSalary" 
+          itemscope 
+          itemtype="https://schema.org/MonetaryAmount">
+        <span itemprop="value">{{ vacancy.salary }}</span>
+        <span itemprop="currency" content="BYN"></span>
+    </span>
+</p>
+{% endif %}
+            
+            <p>
+                📋 Тип занятости: 
+                <strong itemprop="employmentType">{{ vacancy.get_employment_type_display }}</strong>
+            </p>
+            
+            <p style="color: #7f8c8d; font-size: 14px;">
+                Дата размещения: 
+                <time datetime="{{ vacancy.created_at|date:'Y-m-d' }}" 
+                      itemprop="datePosted">
+                    {{ vacancy.created_at|date:"d/m/Y" }}
+                </time>
+            </p>
+            
+            <div itemprop="description" style="margin: 15px 0;">
+                <h4>Описание:</h4>
+                {{ vacancy.description|linebreaks }}
+            </div>
+            
+            {% if vacancy.requirements %}
+            <div style="margin: 15px 0;">
+                <h4>Требования:</h4>
+                {{ vacancy.requirements|linebreaks }}
+            </div>
+            {% endif %}
+            
+            <a href="mailto:hr@zoomarket.by?subject=Отклик%20на%20вакансию:%20{{ vacancy.title|urlencode }}" 
+               class="btn">
+                ✉️ Откликнуться
+            </a>
+        </article>
+        {% endfor %}
+    </section>
+    
+    {% else %}
+    <section>
+        <p>В данный момент вакансий нет.</p>
+        <p>Отправьте резюме на <a href="mailto:hr@zoomarket.by">hr@zoomarket.by</a></p>
+    </section>
+    {% endif %}
+    
+    <section style="margin-top: 30px;">
+        <h3>🌟 Почему стоит работать у нас?</h3>
+        
+        <ul>
+            <li>Официальное трудоустройство</li>
+            <li>Стабильная заработная плата</li>
+            <li>Дружный коллектив</li>
+            <li>Возможности для роста</li>
+            <li>Скидки на продукцию</li>
+        </ul>
+    </section>
+    
+    <section style="margin-top: 30px;">
+        <blockquote>
+            <p>"Лучшая команда — это команда, которая любит животных так же, как мы!"</p>
+            <cite>— HR-отдел ZOOMARKET</cite>
+        </blockquote>
+    </section>
+    
+    <section style="margin-top: 30px;">
+        <nav aria-label="Навигация по вакансиям">
+            <a href="{% url 'index' %}" class="btn">← На главную</a>
+            <a href="{% url 'contacts' %}" class="btn">Контакты</a>
+        </nav>
+    </section>
+    
+</article>
+{% endblock %}

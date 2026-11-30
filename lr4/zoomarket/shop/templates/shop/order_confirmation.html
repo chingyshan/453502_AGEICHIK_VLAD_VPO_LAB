@@ -1,0 +1,58 @@
+{% extends 'shop/base.html' %}
+
+{% block title %}Заказ #{{ order.pk }} | ZOOMARKET{% endblock %}
+
+{% block content %}
+<h2>✅ Заказ успешно оформлен!</h2>
+
+<div class="card">
+    <h3>Заказ #{{ order.pk }}</h3>
+    <p><strong>Статус:</strong> {{ order.get_status_display }}</p>
+    <p><strong>Дата создания:</strong> {{ order.created_at|date:"d/m/Y H:i" }}</p>
+    {% if order.paid_at %}
+    <p><strong>Дата оплаты:</strong> {{ order.paid_at|date:"d/m/Y H:i" }}</p>
+    {% endif %}
+    
+    {% if order.promo_code %}
+    <p><strong>Промокод:</strong> {{ order.promo_code.code }} 
+       (скидка {{ order.promo_code.discount_percent }}%)</p>
+    {% endif %}
+    
+    {% if order.pickup_point %}
+    <p><strong>Точка самовывоза:</strong> {{ order.pickup_point.name }} — {{ order.pickup_point.address }}</p>
+    {% endif %}
+</div>
+
+<h3>Состав заказа:</h3>
+<table>
+    <thead>
+        <tr>
+            <th>Товар</th>
+            <th>Цена</th>
+            <th>Количество</th>
+            <th>Сумма</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for item in order_items %}
+        <tr>
+            <td>{{ item.product_name }}</td>
+            <td>{{ item.price }} BYN</td>
+            <td>{{ item.quantity }} шт.</td>
+            <td>{{ item.total_cost }} BYN</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+    <tfoot>
+        <tr>
+            <td colspan="3"><strong>Итого:</strong></td>
+            <td><strong>{{ order.total_amount }} BYN</strong></td>
+        </tr>
+    </tfoot>
+</table>
+
+<div style="margin-top: 20px;">
+    <a href="{% url 'index' %}" class="btn">← На главную</a>
+    <a href="{% url 'catalog' %}" class="btn">Продолжить покупки</a>
+</div>
+{% endblock %}

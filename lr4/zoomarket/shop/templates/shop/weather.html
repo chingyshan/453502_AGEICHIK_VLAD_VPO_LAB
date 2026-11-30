@@ -1,0 +1,36 @@
+{% extends 'shop/base.html' %}
+{% block title %}Погода | ZOOMARKET{% endblock %}
+{% block content %}
+<h2>🌤️ Погода для доставки</h2>
+<p><small>Обновлено: {{ update_date }}</small></p>
+
+<form method="get" style="margin: 20px 0;">
+    <select name="city" style="width: 200px; display: inline;">
+        {% for c in cities %}
+            <option value="{{ c }}" {% if weather.city == c %}selected{% endif %}>{{ c }}</option>
+        {% endfor %}
+    </select>
+    <button type="submit" class="btn">🔍 Узнать погоду</button>
+</form>
+
+{% if error %}
+    <div class="card" style="background: #f8d7da; color: #721c24;">
+        <p>{{ error }}</p>
+    </div>
+{% endif %}
+
+{% if weather %}
+<div class="card" style="text-align: center;">
+    <h3>{{ weather.city }}</h3>
+    <p style="font-size: 48px; font-weight: bold;">{{ weather.temp }}°C</p>
+    <p style="font-size: 24px;">{{ weather.description }}</p>
+    <hr>
+    <p>💧 Влажность: {{ weather.humidity }}%</p>
+    <p>💨 Ветер: {{ weather.wind_speed }} м/с</p>
+</div>
+{% endif %}
+
+<p style="margin-top: 20px;">
+    <small>Данные предоставлены Open-Meteo API (бесплатный, без ключа)</small>
+</p>
+{% endblock %}

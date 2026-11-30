@@ -1,0 +1,25 @@
+{% extends 'shop/base.html' %}
+{% block title %}Личный кабинет сотрудника | ZOOMARKET{% endblock %}
+{% block content %}
+<h2>👨‍💼 Личный кабинет: {{ employee.user.get_full_name }}</h2>
+<p><b>Должность:</b> {{ employee.position }}</p>
+<h3>Мои поставщики:</h3>
+<ul>
+    {% for supplier in managed_suppliers %}
+    <li>{{ supplier.name }} — {{ supplier.phone }}</li>
+    {% endfor %}
+</ul>
+<h3>Последние продажи:</h3>
+<table>
+    <tr><th>Товар</th><th>Кол-во</th><th>Сумма</th><th>Дата</th></tr>
+    {% for sale in sales %}
+    <tr>
+        <td>{{ sale.product.name }}</td>
+        <td>{{ sale.quantity }}</td>
+        <td>{{ sale.total_cost }} BYN</td>
+        <td>{{ sale.sale_date|date:"d/m/Y" }}</td>
+    </tr>
+    {% endfor %}
+</table>
+<p>Всего продаж: {{ total_sales }} | Общая выручка: {{ total_revenue }} BYN</p>
+{% endblock %}
