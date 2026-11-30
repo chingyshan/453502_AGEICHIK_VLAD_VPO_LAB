@@ -1,0 +1,479 @@
+add_10.py:1:1: E401 [*] Multiple imports on one line
+add_10.py:5:1: E402 Module level import not at top of file
+add_10.py:5:1: F403 `from shop.models import *` used; unable to detect undefined names
+add_10.py:6:1: E402 Module level import not at top of file
+add_10.py:7:1: E402 Module level import not at top of file
+add_10.py:16:9: F405 `Employee` may be undefined, or defined from star imports
+add_10.py:21:24: F405 `Employee` may be undefined, or defined from star imports
+add_10.py:30:9: F405 `Customer` may be undefined, or defined from star imports
+add_10.py:35:21: F405 `Customer` may be undefined, or defined from star imports
+add_10.py:40:5: F405 `Product` may be undefined, or defined from star imports
+add_10.py:42:5: B007 Loop control variable `i` not used within loop body
+add_10.py:42:20: F405 `Sale` may be undefined, or defined from star imports
+add_10.py:43:5: F405 `Sale` may be undefined, or defined from star imports
+add_10.py:47:21: F405 `Sale` may be undefined, or defined from star imports
+add_10.py:52:12: F405 `Contact` may be undefined, or defined from star imports
+add_10.py:54:5: F405 `Contact` may be undefined, or defined from star imports
+add_10.py:59:22: F405 `Contact` may be undefined, or defined from star imports
+add_10.py:64:12: F405 `Vacancy` may be undefined, or defined from star imports
+add_10.py:66:5: F405 `Vacancy` may be undefined, or defined from star imports
+add_10.py:70:22: F405 `Vacancy` may be undefined, or defined from star imports
+add_10.py:75:12: F405 `Article` may be undefined, or defined from star imports
+add_10.py:77:5: F405 `Article` may be undefined, or defined from star imports
+add_10.py:83:21: F405 `Article` may be undefined, or defined from star imports
+add_10.py:88:12: F405 `GlossaryTerm` may be undefined, or defined from star imports
+add_10.py:90:5: F405 `GlossaryTerm` may be undefined, or defined from star imports
+add_10.py:95:17: F405 `GlossaryTerm` may be undefined, or defined from star imports
+add_10.py:103:12: F405 `PromoCode` may be undefined, or defined from star imports
+add_10.py:104:9: F405 `PromoCode` may be undefined, or defined from star imports
+add_10.py:109:23: F405 `PromoCode` may be undefined, or defined from star imports
+add_10.py:127:12: F405 `PickupPoint` may be undefined, or defined from star imports
+add_10.py:128:9: F405 `PickupPoint` may be undefined, or defined from star imports
+add_10.py:132:30: F405 `PickupPoint` may be undefined, or defined from star imports
+add_10.py:139:28: F405 `Product` may be undefined, or defined from star imports
+add_10.py:140:28: F405 `Category` may be undefined, or defined from star imports
+add_10.py:141:28: F405 `Supplier` may be undefined, or defined from star imports
+add_10.py:142:28: F405 `Employee` may be undefined, or defined from star imports
+add_10.py:143:28: F405 `Customer` may be undefined, or defined from star imports
+add_10.py:144:28: F405 `Sale` may be undefined, or defined from star imports
+add_10.py:145:28: F405 `PromoCode` may be undefined, or defined from star imports
+add_10.py:146:29: F405 `PickupPoint` may be undefined, or defined from star imports
+add_10.py:147:28: F405 `Article` may be undefined, or defined from star imports
+add_10.py:148:28: F405 `GlossaryTerm` may be undefined, or defined from star imports
+add_10.py:149:28: F405 `Contact` may be undefined, or defined from star imports
+add_10.py:150:28: F405 `Vacancy` may be undefined, or defined from star imports
+add_10.py:152:44: W292 [*] No newline at end of file
+add_default_images.py:1:1: E401 [*] Multiple imports on one line
+add_default_images.py:5:1: E402 Module level import not at top of file
+add_default_images.py:32:45: W292 [*] No newline at end of file
+fill_test_data.py:8:1: E402 Module level import not at top of file
+fill_test_data.py:9:1: E402 Module level import not at top of file
+fill_test_data.py:10:1: E402 Module level import not at top of file
+fill_test_data.py:193:101: E501 Line too long (105 > 100)
+fill_test_data.py:235:16: W292 [*] No newline at end of file
+qa\layout_check.py:34:101: E501 Line too long (106 > 100)
+qa\layout_check.py:110:11: SIM115 Use a context manager for opening files
+qa\layout_check.py:180:101: E501 Line too long (103 > 100)
+qa\layout_check.py:181:101: E501 Line too long (104 > 100)
+qa\layout_check.py:236:101: E501 Line too long (110 > 100)
+qa\layout_check.py:267:101: E501 Line too long (108 > 100)
+qa\layout_check.py:276:101: E501 Line too long (107 > 100)
+qa\layout_check.py:288:100: E501 Line too long (101 > 100)
+qa\layout_check.py:312:101: E501 Line too long (101 > 100)
+qa\layout_check.py:315:101: E501 Line too long (106 > 100)
+qa\load\analyze_results.py:112:22: B905 `zip()` without an explicit `strict=` parameter
+qa\load\analyze_results.py:119:101: E501 Line too long (109 > 100)
+qa\load\analyze_results.py:187:101: E501 Line too long (130 > 100)
+qa\load\analyze_results.py:196:101: E501 Line too long (118 > 100)
+qa\load\analyze_results.py:204:101: E501 Line too long (109 > 100)
+qa\load\analyze_results.py:214:101: E501 Line too long (101 > 100)
+qa\load\analyze_results.py:217:101: E501 Line too long (106 > 100)
+qa\postman\build_collection.py:57:101: E501 Line too long (106 > 100)
+qa\postman\build_collection.py:83:101: E501 Line too long (105 > 100)
+qa\postman\build_collection.py:93:101: E501 Line too long (101 > 100)
+qa\postman\build_collection.py:97:101: E501 Line too long (110 > 100)
+qa\postman\build_collection.py:101:101: E501 Line too long (128 > 100)
+qa\postman\build_collection.py:104:101: E501 Line too long (104 > 100)
+qa\postman\build_collection.py:109:101: E501 Line too long (101 > 100)
+qa\postman\build_collection.py:117:101: E501 Line too long (116 > 100)
+qa\postman\build_collection.py:121:101: E501 Line too long (131 > 100)
+qa\postman\build_collection.py:138:101: E501 Line too long (106 > 100)
+qa\postman\build_collection.py:141:101: E501 Line too long (103 > 100)
+qa\postman\build_collection.py:156:101: E501 Line too long (115 > 100)
+qa\postman\build_collection.py:175:101: E501 Line too long (102 > 100)
+qa\postman\build_collection.py:182:101: E501 Line too long (118 > 100)
+qa\postman\build_collection.py:203:101: E501 Line too long (129 > 100)
+qa\postman\build_collection.py:215:101: E501 Line too long (150 > 100)
+qa\postman\build_collection.py:220:101: E501 Line too long (102 > 100)
+qa\postman\build_collection.py:221:101: E501 Line too long (105 > 100)
+qa\postman\build_collection.py:234:101: E501 Line too long (106 > 100)
+qa\postman\build_collection.py:236:101: E501 Line too long (125 > 100)
+qa\run_test_cases.py:82:101: E501 Line too long (107 > 100)
+qa\run_test_cases.py:147:101: E501 Line too long (108 > 100)
+qa\run_test_cases.py:155:101: E501 Line too long (101 > 100)
+qa\run_test_cases.py:156:101: E501 Line too long (117 > 100)
+qa\run_test_cases.py:196:101: E501 Line too long (102 > 100)
+qa\run_test_cases.py:233:101: E501 Line too long (103 > 100)
+qa\run_test_cases.py:244:101: E501 Line too long (105 > 100)
+qa\run_test_cases.py:263:101: E501 Line too long (128 > 100)
+qa\run_test_cases.py:264:101: E501 Line too long (111 > 100)
+qa\run_test_cases.py:272:101: E501 Line too long (102 > 100)
+qa\run_test_cases.py:279:101: E501 Line too long (113 > 100)
+qa\run_test_cases.py:280:101: E501 Line too long (113 > 100)
+qa\run_test_cases.py:288:101: E501 Line too long (127 > 100)
+qa\run_test_cases.py:294:101: E501 Line too long (116 > 100)
+qa\run_test_cases.py:303:101: E501 Line too long (121 > 100)
+qa\run_test_cases.py:314:101: E501 Line too long (114 > 100)
+qa\run_test_cases.py:327:101: E501 Line too long (101 > 100)
+qa\run_test_cases.py:340:101: E501 Line too long (103 > 100)
+qa\run_test_cases.py:371:101: E501 Line too long (119 > 100)
+qa\run_test_cases.py:406:101: E501 Line too long (105 > 100)
+qa\run_test_cases.py:407:101: E501 Line too long (124 > 100)
+qa\run_test_cases.py:416:101: E501 Line too long (110 > 100)
+qa\run_test_cases.py:429:101: E501 Line too long (108 > 100)
+qa\run_test_cases.py:465:101: E501 Line too long (132 > 100)
+qa\run_test_cases.py:498:101: E501 Line too long (126 > 100)
+qa\run_test_cases.py:535:101: E501 Line too long (102 > 100)
+qa\run_test_cases.py:539:101: E501 Line too long (130 > 100)
+qa\run_test_cases.py:562:101: E501 Line too long (106 > 100)
+qa\run_test_cases.py:568:101: E501 Line too long (142 > 100)
+qa\run_test_cases.py:574:101: E501 Line too long (105 > 100)
+qa\run_test_cases.py:608:101: E501 Line too long (107 > 100)
+qa\run_test_cases.py:621:101: E501 Line too long (101 > 100)
+qa\run_test_cases.py:638:101: E501 Line too long (103 > 100)
+qa\run_test_cases.py:648:101: E501 Line too long (105 > 100)
+qa\run_test_cases.py:692:101: E501 Line too long (110 > 100)
+qa\run_test_cases.py:698:101: E501 Line too long (128 > 100)
+qa\run_test_cases.py:723:101: E501 Line too long (110 > 100)
+qa\run_test_cases.py:746:101: E501 Line too long (112 > 100)
+qa\run_test_cases.py:758:11: SIM115 Use a context manager for opening files
+qa\run_test_cases.py:811:101: E501 Line too long (126 > 100)
+qa\run_test_cases.py:813:101: E501 Line too long (104 > 100)
+qa\run_test_cases.py:822:101: E501 Line too long (102 > 100)
+qa\run_test_cases.py:834:101: E501 Line too long (107 > 100)
+qa\security_check.py:186:101: E501 Line too long (102 > 100)
+qa\security_check.py:192:101: E501 Line too long (101 > 100)
+qa\security_check.py:226:24: E741 Ambiguous variable name: `l`
+qa\security_check.py:231:43: E741 Ambiguous variable name: `l`
+qa\traceability.py:133:101: E501 Line too long (105 > 100)
+qa\traceability.py:184:101: E501 Line too long (118 > 100)
+qa\traceability.py:185:101: E501 Line too long (115 > 100)
+qa\traceability.py:188:101: E501 Line too long (110 > 100)
+qa\traceability.py:191:101: E501 Line too long (116 > 100)
+qa\traceability.py:210:101: E501 Line too long (104 > 100)
+qa\traceability.py:211:101: E501 Line too long (114 > 100)
+qa\traceability.py:218:101: E501 Line too long (149 > 100)
+qa\traceability.py:219:101: E501 Line too long (154 > 100)
+qa\traceability.py:220:101: E501 Line too long (203 > 100)
+qa\traceability.py:221:101: E501 Line too long (189 > 100)
+qa\traceability.py:224:101: E501 Line too long (111 > 100)
+qa\traceability.py:226:101: E501 Line too long (108 > 100)
+qa\traceability.py:237:101: E501 Line too long (113 > 100)
+qa\traceability.py:238:101: E501 Line too long (105 > 100)
+qa\traceability.py:239:101: E501 Line too long (122 > 100)
+qa\traceability.py:244:9: B007 Loop control variable `path` not used within loop body
+qa\traceability.py:252:101: E501 Line too long (134 > 100)
+qa\traceability.py:261:101: E501 Line too long (129 > 100)
+qa\traceability.py:262:101: E501 Line too long (114 > 100)
+qa\traceability.py:263:101: E501 Line too long (131 > 100)
+shop\admin.py:13:72: W291 [*] Trailing whitespace
+shop\admin.py:20:73: W291 [*] Trailing whitespace
+shop\admin.py:23:64: W291 [*] Trailing whitespace
+shop\admin.py:67:74: W291 [*] Trailing whitespace
+shop\admin.py:92:76: W291 [*] Trailing whitespace
+shop\admin.py:101:74: W291 [*] Trailing whitespace
+shop\admin.py:160:65: W291 [*] Trailing whitespace
+shop\admin.py:215:1: W293 [*] Blank line contains whitespace
+shop\admin.py:219:1: W293 [*] Blank line contains whitespace
+shop\admin.py:232:34: W292 [*] No newline at end of file
+shop\forms.py:4:35: F401 [*] `.models.Customer` imported but unused
+shop\forms.py:20:23: W291 [*] Trailing whitespace
+shop\forms.py:24:1: W293 [*] Blank line contains whitespace
+shop\forms.py:28:1: W293 [*] Blank line contains whitespace
+shop\forms.py:37:1: W293 [*] Blank line contains whitespace
+shop\forms.py:49:23: W291 [*] Trailing whitespace
+shop\forms.py:61:1: W293 [*] Blank line contains whitespace
+shop\forms.py:66:1: W293 [*] Blank line contains whitespace
+shop\forms.py:75:26: W292 [*] No newline at end of file
+shop\middleware.py:2:25: F401 [*] `django.urls.reverse` imported but unused
+shop\middleware.py:6:1: W293 [*] Blank line contains whitespace
+shop\middleware.py:20:1: W293 [*] Blank line contains whitespace
+shop\middleware.py:22:24: W292 [*] No newline at end of file
+shop\models.py:14:2: W291 [*] Trailing whitespace
+shop\models.py:16:2: W291 [*] Trailing whitespace
+shop\models.py:33:2: W291 [*] Trailing whitespace
+shop\models.py:35:2: W291 [*] Trailing whitespace
+shop\models.py:47:20: W291 [*] Trailing whitespace
+shop\models.py:49:42: W291 [*] Trailing whitespace
+shop\models.py:62:2: W291 [*] Trailing whitespace
+shop\models.py:82:1: W293 [*] Blank line contains whitespace
+shop\models.py:102:2: W291 [*] Trailing whitespace
+shop\models.py:104:2: W291 [*] Trailing whitespace
+shop\models.py:116:31: W291 [*] Trailing whitespace
+shop\models.py:120:41: W291 [*] Trailing whitespace
+shop\models.py:135:2: W291 [*] Trailing whitespace
+shop\models.py:137:2: W291 [*] Trailing whitespace
+shop\models.py:168:2: W291 [*] Trailing whitespace
+shop\models.py:170:2: W291 [*] Trailing whitespace
+shop\models.py:207:2: W291 [*] Trailing whitespace
+shop\models.py:209:2: W291 [*] Trailing whitespace
+shop\models.py:246:1: W293 [*] Blank line contains whitespace
+shop\models.py:250:101: E501 Line too long (106 > 100)
+shop\models.py:252:1: W293 [*] Blank line contains whitespace
+shop\models.py:258:2: W291 [*] Trailing whitespace
+shop\models.py:260:2: W291 [*] Trailing whitespace
+shop\models.py:265:43: W291 [*] Trailing whitespace
+shop\models.py:291:101: E501 Line too long (108 > 100)
+shop\models.py:305:31: W291 [*] Trailing whitespace
+shop\models.py:311:2: W291 [*] Trailing whitespace
+shop\models.py:313:2: W291 [*] Trailing whitespace
+shop\models.py:333:2: W291 [*] Trailing whitespace
+shop\models.py:335:2: W291 [*] Trailing whitespace
+shop\models.py:358:2: W291 [*] Trailing whitespace
+shop\models.py:360:2: W291 [*] Trailing whitespace
+shop\models.py:438:49: W291 [*] Trailing whitespace
+shop\models.py:460:1: W293 [*] Blank line contains whitespace
+shop\models.py:463:101: E501 Line too long (103 > 100)
+shop\models.py:464:101: E501 Line too long (109 > 100)
+shop\models.py:465:101: E501 Line too long (111 > 100)
+shop\models.py:557:40: W291 [*] Trailing whitespace
+shop\models.py:588:1: W293 [*] Blank line contains whitespace
+shop\models.py:594:47: W291 [*] Trailing whitespace
+shop\models.py:627:41: W291 [*] Trailing whitespace
+shop\models.py:646:42: W292 [*] No newline at end of file
+shop\tests\test_legacy_smoke.py:20:1: W293 [*] Blank line contains whitespace
+shop\tests\test_legacy_smoke.py:50:1: W293 [*] Blank line contains whitespace
+shop\tests\test_legacy_smoke.py:57:1: W293 [*] Blank line contains whitespace
+shop\tests\test_legacy_smoke.py:63:1: W293 [*] Blank line contains whitespace
+shop\tests\test_legacy_smoke.py:70:1: W293 [*] Blank line contains whitespace
+shop\tests\test_legacy_smoke.py:79:1: W293 [*] Blank line contains whitespace
+shop\tests\test_legacy_smoke.py:87:1: W293 [*] Blank line contains whitespace
+shop\tests\test_legacy_smoke.py:101:1: W293 [*] Blank line contains whitespace
+shop\tests\test_legacy_smoke.py:112:1: W293 [*] Blank line contains whitespace
+shop\tests\test_legacy_smoke.py:125:1: W293 [*] Blank line contains whitespace
+shop\tests\test_legacy_smoke.py:132:1: W293 [*] Blank line contains whitespace
+shop\tests\test_legacy_smoke.py:137:1: W293 [*] Blank line contains whitespace
+shop\tests\test_legacy_smoke.py:141:1: W293 [*] Blank line contains whitespace
+shop\tests\test_legacy_smoke.py:150:1: W293 [*] Blank line contains whitespace
+shop\tests\test_legacy_smoke.py:166:1: W293 [*] Blank line contains whitespace
+shop\tests\test_legacy_smoke.py:179:1: W293 [*] Blank line contains whitespace
+shop\tests\test_legacy_smoke.py:190:1: W293 [*] Blank line contains whitespace
+shop\tests\test_legacy_smoke.py:209:1: W293 [*] Blank line contains whitespace
+shop\tests\test_legacy_smoke.py:219:1: W293 [*] Blank line contains whitespace
+shop\tests\test_legacy_smoke.py:232:1: W293 [*] Blank line contains whitespace
+shop\tests\test_legacy_smoke.py:243:1: W293 [*] Blank line contains whitespace
+shop\tests\test_legacy_smoke.py:255:1: W293 [*] Blank line contains whitespace
+shop\tests\test_legacy_smoke.py:268:1: W293 [*] Blank line contains whitespace
+shop\tests\test_legacy_smoke.py:279:1: W293 [*] Blank line contains whitespace
+shop\tests\test_legacy_smoke.py:291:1: W293 [*] Blank line contains whitespace
+shop\tests\test_legacy_smoke.py:303:1: W293 [*] Blank line contains whitespace
+shop\tests\test_legacy_smoke.py:314:1: W293 [*] Blank line contains whitespace
+shop\tests\test_legacy_smoke.py:325:1: W293 [*] Blank line contains whitespace
+shop\tests\test_legacy_smoke.py:337:1: W293 [*] Blank line contains whitespace
+shop\tests\test_legacy_smoke.py:350:1: W293 [*] Blank line contains whitespace
+shop\tests\test_legacy_smoke.py:360:1: W293 [*] Blank line contains whitespace
+shop\tests\test_legacy_smoke.py:361:1: W293 [*] Blank line contains whitespace
+shop\tests\test_legacy_smoke.py:372:1: W293 [*] Blank line contains whitespace
+shop\tests\test_legacy_smoke.py:386:1: W293 [*] Blank line contains whitespace
+shop\tests\test_legacy_smoke.py:389:1: W293 [*] Blank line contains whitespace
+shop\tests\test_legacy_smoke.py:409:1: W293 [*] Blank line contains whitespace
+shop\tests\test_legacy_smoke.py:426:1: W293 [*] Blank line contains whitespace
+shop\tests\test_legacy_smoke.py:432:1: W293 [*] Blank line contains whitespace
+shop\tests\test_legacy_smoke.py:437:1: W293 [*] Blank line contains whitespace
+shop\tests\test_legacy_smoke.py:442:1: W293 [*] Blank line contains whitespace
+shop\tests\test_legacy_smoke.py:447:1: W293 [*] Blank line contains whitespace
+shop\tests\test_legacy_smoke.py:452:1: W293 [*] Blank line contains whitespace
+shop\tests\test_legacy_smoke.py:457:1: W293 [*] Blank line contains whitespace
+shop\tests\test_legacy_smoke.py:462:1: W293 [*] Blank line contains whitespace
+shop\tests\test_legacy_smoke.py:467:1: W293 [*] Blank line contains whitespace
+shop\tests\test_legacy_smoke.py:472:1: W293 [*] Blank line contains whitespace
+shop\tests\test_legacy_smoke.py:477:1: W293 [*] Blank line contains whitespace
+shop\tests\test_legacy_smoke.py:482:1: W293 [*] Blank line contains whitespace
+shop\tests\test_legacy_smoke.py:487:1: W293 [*] Blank line contains whitespace
+shop\tests\test_legacy_smoke.py:492:1: W293 [*] Blank line contains whitespace
+shop\tests\test_legacy_smoke.py:499:1: W293 [*] Blank line contains whitespace
+shop\tests\test_legacy_smoke.py:504:1: W293 [*] Blank line contains whitespace
+shop\tests\test_legacy_smoke.py:553:1: W293 [*] Blank line contains whitespace
+shop\tests\test_legacy_smoke.py:558:1: W293 [*] Blank line contains whitespace
+shop\tests\test_legacy_smoke.py:563:1: W293 [*] Blank line contains whitespace
+shop\tests\test_legacy_smoke.py:572:1: W293 [*] Blank line contains whitespace
+shop\tests\test_legacy_smoke.py:578:1: W293 [*] Blank line contains whitespace
+shop\tests\test_legacy_smoke.py:584:1: W293 [*] Blank line contains whitespace
+shop\tests\test_legacy_smoke.py:590:1: W293 [*] Blank line contains whitespace
+shop\tests\test_legacy_smoke.py:602:1: W293 [*] Blank line contains whitespace
+shop\tests\test_legacy_smoke.py:620:1: W293 [*] Blank line contains whitespace
+shop\tests\test_legacy_smoke.py:647:1: W293 [*] Blank line contains whitespace
+shop\tests\test_legacy_smoke.py:660:1: W293 [*] Blank line contains whitespace
+shop\tests\test_legacy_smoke.py:675:1: W293 [*] Blank line contains whitespace
+shop\tests\test_legacy_smoke.py:678:9: F841 Local variable `promo` is assigned to but never used
+shop\tests\test_legacy_smoke.py:697:1: W293 [*] Blank line contains whitespace
+shop\tests\test_legacy_smoke.py:713:1: W293 [*] Blank line contains whitespace
+shop\tests\test_legacy_smoke.py:734:1: W293 [*] Blank line contains whitespace
+shop\tests\test_legacy_smoke.py:737:1: W293 [*] Blank line contains whitespace
+shop\tests\test_legacy_smoke.py:746:1: W293 [*] Blank line contains whitespace
+shop\tests\test_legacy_smoke.py:757:1: W293 [*] Blank line contains whitespace
+shop\tests\test_legacy_smoke.py:764:1: W293 [*] Blank line contains whitespace
+shop\tests\test_legacy_smoke.py:769:1: W293 [*] Blank line contains whitespace
+shop\tests\test_legacy_smoke.py:775:1: W293 [*] Blank line contains whitespace
+shop\tests\test_legacy_smoke.py:781:1: W293 [*] Blank line contains whitespace
+shop\tests\test_legacy_smoke.py:787:1: W293 [*] Blank line contains whitespace
+shop\tests\test_legacy_smoke.py:793:1: W293 [*] Blank line contains whitespace
+shop\tests\test_legacy_smoke.py:807:1: W293 [*] Blank line contains whitespace
+shop\tests\test_legacy_smoke.py:819:1: W293 [*] Blank line contains whitespace
+shop\tests\test_legacy_smoke.py:822:9: F841 Local variable `user` is assigned to but never used
+shop\tests\test_legacy_smoke.py:829:1: W293 [*] Blank line contains whitespace
+shop\tests\test_legacy_smoke.py:838:1: W293 [*] Blank line contains whitespace
+shop\tests\test_legacy_smoke.py:846:1: W293 [*] Blank line contains whitespace
+shop\tests\test_legacy_smoke.py:862:1: W293 [*] Blank line contains whitespace
+shop\tests\test_legacy_smoke.py:875:1: W293 [*] Blank line contains whitespace
+shop\tests\test_legacy_smoke.py:888:1: W293 [*] Blank line contains whitespace
+shop\tests\test_legacy_smoke.py:900:42: W292 [*] No newline at end of file
+shop\tests\test_scenarios.py:9:5: F401 [*] `shop.models.Cart` imported but unused
+shop\tests\test_unit.py:24:53: UP017 [*] Use `datetime.UTC` alias
+shop\tests\test_unit.py:54:34: W291 [*] Trailing whitespace
+shop\tests\test_unit.py:55:36: W291 [*] Trailing whitespace
+shop\tests\test_unit.py:56:37: W291 [*] Trailing whitespace
+shop\tests\test_unit.py:57:35: W291 [*] Trailing whitespace
+shop\tests\test_unit.py:59:67: W291 [*] Trailing whitespace
+shop\tests\test_unit.py:72:48: W291 [*] Trailing whitespace
+shop\tests\test_unit.py:73:48: W291 [*] Trailing whitespace
+shop\tests\test_unit.py:75:48: W291 [*] Trailing whitespace
+shop\tests\test_unit.py:115:39: W291 [*] Trailing whitespace
+shop\tests\test_unit.py:116:37: W291 [*] Trailing whitespace
+shop\tests\test_unit.py:117:37: W291 [*] Trailing whitespace
+shop\tests\test_unit.py:118:38: W291 [*] Trailing whitespace
+shop\urls.py:9:1: W293 [*] Blank line contains whitespace
+shop\urls.py:12:1: W293 [*] Blank line contains whitespace
+shop\urls.py:16:1: W293 [*] Blank line contains whitespace
+shop\urls.py:20:1: W293 [*] Blank line contains whitespace
+shop\urls.py:23:1: W293 [*] Blank line contains whitespace
+shop\urls.py:26:1: W293 [*] Blank line contains whitespace
+shop\urls.py:29:1: W293 [*] Blank line contains whitespace
+shop\urls.py:33:1: W293 [*] Blank line contains whitespace
+shop\urls.py:36:1: W293 [*] Blank line contains whitespace
+shop\urls.py:46:1: W293 [*] Blank line contains whitespace
+shop\urls.py:50:1: W293 [*] Blank line contains whitespace
+shop\urls.py:53:1: W293 [*] Blank line contains whitespace
+shop\urls.py:56:1: W293 [*] Blank line contains whitespace
+shop\urls.py:69:101: E501 Line too long (114 > 100)
+shop\urls.py:78:2: W292 [*] No newline at end of file
+shop\views.py:41:5: E722 Do not use bare `except`
+shop\views.py:49:5: E722 Do not use bare `except`
+shop\views.py:62:2: W291 [*] Trailing whitespace
+shop\views.py:64:2: W291 [*] Trailing whitespace
+shop\views.py:68:1: W293 [*] Blank line contains whitespace
+shop\views.py:71:1: W293 [*] Blank line contains whitespace
+shop\views.py:78:2: W291 [*] Trailing whitespace
+shop\views.py:80:2: W291 [*] Trailing whitespace
+shop\views.py:95:1: W293 [*] Blank line contains whitespace
+shop\views.py:102:1: W293 [*] Blank line contains whitespace
+shop\views.py:110:1: W293 [*] Blank line contains whitespace
+shop\views.py:115:46: W291 [*] Trailing whitespace
+shop\views.py:118:1: W293 [*] Blank line contains whitespace
+shop\views.py:127:1: W293 [*] Blank line contains whitespace
+shop\views.py:129:1: W293 [*] Blank line contains whitespace
+shop\views.py:142:2: W291 [*] Trailing whitespace
+shop\views.py:144:2: W291 [*] Trailing whitespace
+shop\views.py:149:1: W293 [*] Blank line contains whitespace
+shop\views.py:152:1: W293 [*] Blank line contains whitespace
+shop\views.py:161:2: W291 [*] Trailing whitespace
+shop\views.py:163:2: W291 [*] Trailing whitespace
+shop\views.py:178:2: W291 [*] Trailing whitespace
+shop\views.py:180:2: W291 [*] Trailing whitespace
+shop\views.py:188:2: W291 [*] Trailing whitespace
+shop\views.py:190:2: W291 [*] Trailing whitespace
+shop\views.py:202:2: W291 [*] Trailing whitespace
+shop\views.py:204:2: W291 [*] Trailing whitespace
+shop\views.py:212:2: W291 [*] Trailing whitespace
+shop\views.py:214:2: W291 [*] Trailing whitespace
+shop\views.py:239:2: W291 [*] Trailing whitespace
+shop\views.py:241:2: W291 [*] Trailing whitespace
+shop\views.py:254:2: W291 [*] Trailing whitespace
+shop\views.py:256:2: W291 [*] Trailing whitespace
+shop\views.py:262:1: W293 [*] Blank line contains whitespace
+shop\views.py:265:1: W293 [*] Blank line contains whitespace
+shop\views.py:268:1: W293 [*] Blank line contains whitespace
+shop\views.py:274:1: W293 [*] Blank line contains whitespace
+shop\views.py:279:1: W293 [*] Blank line contains whitespace
+shop\views.py:291:2: W291 [*] Trailing whitespace
+shop\views.py:293:2: W291 [*] Trailing whitespace
+shop\views.py:299:1: W293 [*] Blank line contains whitespace
+shop\views.py:302:1: W293 [*] Blank line contains whitespace
+shop\views.py:305:1: W293 [*] Blank line contains whitespace
+shop\views.py:308:1: W293 [*] Blank line contains whitespace
+shop\views.py:322:1: W293 [*] Blank line contains whitespace
+shop\views.py:333:2: W291 [*] Trailing whitespace
+shop\views.py:335:2: W291 [*] Trailing whitespace
+shop\views.py:341:1: W293 [*] Blank line contains whitespace
+shop\views.py:349:1: W293 [*] Blank line contains whitespace
+shop\views.py:364:1: W293 [*] Blank line contains whitespace
+shop\views.py:366:1: W293 [*] Blank line contains whitespace
+shop\views.py:370:1: W293 [*] Blank line contains whitespace
+shop\views.py:375:1: W293 [*] Blank line contains whitespace
+shop\views.py:382:2: W291 [*] Trailing whitespace
+shop\views.py:384:2: W291 [*] Trailing whitespace
+shop\views.py:388:1: W293 [*] Blank line contains whitespace
+shop\views.py:391:1: W293 [*] Blank line contains whitespace
+shop\views.py:396:1: W293 [*] Blank line contains whitespace
+shop\views.py:401:1: W293 [*] Blank line contains whitespace
+shop\views.py:407:1: W293 [*] Blank line contains whitespace
+shop\views.py:412:1: W293 [*] Blank line contains whitespace
+shop\views.py:416:1: W293 [*] Blank line contains whitespace
+shop\views.py:420:1: W293 [*] Blank line contains whitespace
+shop\views.py:426:1: W293 [*] Blank line contains whitespace
+shop\views.py:430:1: W293 [*] Blank line contains whitespace
+shop\views.py:436:1: W293 [*] Blank line contains whitespace
+shop\views.py:442:1: W293 [*] Blank line contains whitespace
+shop\views.py:454:2: W291 [*] Trailing whitespace
+shop\views.py:456:2: W291 [*] Trailing whitespace
+shop\views.py:463:1: W293 [*] Blank line contains whitespace
+shop\views.py:471:1: W293 [*] Blank line contains whitespace
+shop\views.py:483:1: W293 [*] Blank line contains whitespace
+shop\views.py:506:1: W293 [*] Blank line contains whitespace
+shop\views.py:510:1: W293 [*] Blank line contains whitespace
+shop\views.py:521:1: W293 [*] Blank line contains whitespace
+shop\views.py:530:1: W293 [*] Blank line contains whitespace
+shop\views.py:539:1: W293 [*] Blank line contains whitespace
+shop\views.py:541:1: W293 [*] Blank line contains whitespace
+shop\views.py:547:1: W293 [*] Blank line contains whitespace
+shop\views.py:550:1: W293 [*] Blank line contains whitespace
+shop\views.py:570:1: W293 [*] Blank line contains whitespace
+shop\views.py:572:1: W293 [*] Blank line contains whitespace
+shop\views.py:597:1: W293 [*] Blank line contains whitespace
+shop\views.py:610:1: W293 [*] Blank line contains whitespace
+shop\views.py:624:1: W293 [*] Blank line contains whitespace
+shop\views.py:631:1: W293 [*] Blank line contains whitespace
+shop\views.py:633:1: W293 [*] Blank line contains whitespace
+shop\views.py:640:1: W293 [*] Blank line contains whitespace
+shop\views.py:646:101: E501 Line too long (110 > 100)
+shop\views.py:648:101: E501 Line too long (110 > 100)
+shop\views.py:651:1: W293 [*] Blank line contains whitespace
+shop\views.py:659:1: W293 [*] Blank line contains whitespace
+shop\views.py:664:1: W293 [*] Blank line contains whitespace
+shop\views.py:668:1: W293 [*] Blank line contains whitespace
+shop\views.py:676:1: W293 [*] Blank line contains whitespace
+shop\views.py:681:1: W293 [*] Blank line contains whitespace
+shop\views.py:686:101: E501 Line too long (113 > 100)
+shop\views.py:688:39: F541 [*] f-string without any placeholders
+shop\views.py:689:1: W293 [*] Blank line contains whitespace
+shop\views.py:694:101: E501 Line too long (113 > 100)
+shop\views.py:698:1: W293 [*] Blank line contains whitespace
+shop\views.py:710:1: W293 [*] Blank line contains whitespace
+shop\views.py:714:1: W293 [*] Blank line contains whitespace
+shop\views.py:723:1: W293 [*] Blank line contains whitespace
+shop\views.py:728:1: W293 [*] Blank line contains whitespace
+shop\views.py:739:1: W293 [*] Blank line contains whitespace
+shop\views.py:751:101: E501 Line too long (114 > 100)
+shop\views.py:756:1: W293 [*] Blank line contains whitespace
+shop\views.py:764:1: W293 [*] Blank line contains whitespace
+shop\views.py:766:1: W293 [*] Blank line contains whitespace
+shop\views.py:780:1: W293 [*] Blank line contains whitespace
+shop\views.py:783:1: W293 [*] Blank line contains whitespace
+shop\views.py:788:1: W293 [*] Blank line contains whitespace
+shop\views.py:789:101: E501 Line too long (104 > 100)
+shop\views.py:791:1: W293 [*] Blank line contains whitespace
+shop\views.py:794:1: W293 [*] Blank line contains whitespace
+shop\views.py:808:1: W293 [*] Blank line contains whitespace
+shop\views.py:813:1: W293 [*] Blank line contains whitespace
+shop\views.py:828:1: W293 [*] Blank line contains whitespace
+shop\views.py:831:1: W293 [*] Blank line contains whitespace
+shop\views.py:834:1: W293 [*] Blank line contains whitespace
+shop\views.py:837:1: W293 [*] Blank line contains whitespace
+shop\views.py:840:1: W293 [*] Blank line contains whitespace
+shop\views.py:843:1: W293 [*] Blank line contains whitespace
+shop\views.py:847:1: W293 [*] Blank line contains whitespace
+shop\views.py:866:1: W293 [*] Blank line contains whitespace
+shop\views.py:871:1: W293 [*] Blank line contains whitespace
+shop\views.py:884:1: W293 [*] Blank line contains whitespace
+shop\views.py:889:1: W293 [*] Blank line contains whitespace
+shop\views.py:896:101: E501 Line too long (102 > 100)
+shop\views.py:900:1: W293 [*] Blank line contains whitespace
+shop\views.py:916:1: W293 [*] Blank line contains whitespace
+shop\views.py:925:1: W293 [*] Blank line contains whitespace
+shop\views.py:929:1: W293 [*] Blank line contains whitespace
+shop\views.py:935:1: W293 [*] Blank line contains whitespace
+shop\views.py:938:1: W293 [*] Blank line contains whitespace
+shop\views.py:952:58: W292 [*] No newline at end of file
+ui_tests\test_ui_shop.py:1:101: E501 Line too long (104 > 100)
+Found 477 errors.
+[*] 306 fixable with `--fix` (3 unsafe fixes available with `--fix --unsafe-fixes`).

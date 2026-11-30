@@ -1,0 +1,35 @@
+{% extends 'shop/base.html' %}
+{% block title %}Курсы валют | ZOOMARKET{% endblock %}
+{% block content %}
+<h2>💱 Курсы валют НБ РБ</h2>
+<p><small>Обновлено: {{ update_date }}</small></p>
+
+{% if error %}
+    <div class="card" style="background: #f8d7da; color: #721c24;">
+        <p>{{ error }}</p>
+    </div>
+{% endif %}
+
+{% if rates %}
+<table>
+    <tr>
+        <th>Валюта</th>
+        <th>Код</th>
+        <th>Курс (BYN)</th>
+    </tr>
+    {% for rate in rates %}
+    <tr>
+        <td>{{ rate.Cur_Name }}</td>
+        <td>{{ rate.Cur_Abbreviation }}</td>
+        <td>{{ rate.Cur_OfficialRate }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% else %}
+    <p>Нет данных о курсах валют.</p>
+{% endif %}
+
+<p style="margin-top: 20px;">
+    <small>Данные предоставлены API Национального банка Республики Беларусь</small>
+</p>
+{% endblock %}

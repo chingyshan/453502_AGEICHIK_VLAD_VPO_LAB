@@ -1,0 +1,24 @@
+{% extends 'shop/base.html' %}
+
+{% block title %}Оформление покупки | ZOOMARKET{% endblock %}
+
+{% block content %}
+<h2>🛒 Оформление покупки</h2>
+
+<div class="card" style="margin-bottom: 20px;">
+    <h3>{{ product.name }}</h3>
+    <p><b>Артикул:</b> {{ product.article }}</p>
+    <p><b>Цена:</b> {{ product.current_price }} BYN</p>
+    <p><b>В наличии:</b> {{ product.stock }} шт.</p>
+</div>
+
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn">✅ Подтвердить покупку</button>
+</form>
+
+<p style="margin-top: 20px;">
+    <a href="{% url 'catalog' %}">← Вернуться в каталог</a>
+</p>
+{% endblock %}

@@ -1,0 +1,19 @@
+208	W293  	[*] blank-line-with-whitespace
+114	E501  	[ ] line-too-long
+ 81	W291  	[*] trailing-whitespace
+ 38	F405  	[ ] undefined-local-with-import-star-usage
+ 10	W292  	[*] missing-newline-at-end-of-file
+  7	E402  	[ ] module-import-not-at-top-of-file
+  3	F401  	[*] unused-import
+  2	E741  	[ ] ambiguous-variable-name
+  2	E722  	[ ] bare-except
+  2	E401  	[*] multiple-imports-on-one-line
+  2	SIM115	[ ] open-file-with-context-handler
+  2	B007  	[ ] unused-loop-control-variable
+  2	F841  	[ ] unused-variable
+  1	UP017 	[*] datetime-timezone-utc
+  1	F541  	[*] f-string-missing-placeholders
+  1	F403  	[ ] undefined-local-with-import-star
+  1	B905  	[ ] zip-without-explicit-strict
+Found 477 errors.
+[*] 306 fixable with `--fix` (3 unsafe fixes available with `--fix --unsafe-fixes`).

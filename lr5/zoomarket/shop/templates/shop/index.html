@@ -1,0 +1,215 @@
+{% extends 'shop/base.html' %}
+
+{% block title %}Главная | ZOOMARKET{% endblock %}
+
+{% block content %}
+<article itemscope itemtype="https://schema.org/Organization">
+    
+    <header>
+        {% if company.logo %}
+        <figure style="text-align: center; margin: 20px 0;">
+            <img src="{{ company.logo.url }}" 
+                 alt="Логотип {{ company.name|default:'ZOOMARKET' }}"
+                 itemprop="logo"
+                 loading="lazy"
+                 style="max-width: 200px; height: auto;">
+        </figure>
+        {% endif %}
+        <h2>Добро пожаловать в <span itemprop="name">{{ company.name|default:"ZOOMARKET" }}</span>!</h2>
+        {% if company.description %}
+        <p itemprop="description">{{ company.description|truncatewords:30 }}</p>
+        {% endif %}
+    </header>
+    
+    {% if banners %}
+    <section class="banners" style="margin: 20px 0;">
+        <h3>Акции и предложения</h3>
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px;">
+            {% for banner in banners %}
+            <figure class="card" style="text-align: center; margin: 0;">
+                {% if banner.link %}
+                <a href="{{ banner.link }}" target="_blank">
+                    <img src="{{ banner.image.url }}" 
+                         alt="{{ banner.title }}"
+                         loading="lazy"
+                         style="max-width: 100%; height: auto; border-radius: 5px;">
+                </a>
+                {% else %}
+                <img src="{{ banner.image.url }}" 
+                     alt="{{ banner.title }}"
+                     loading="lazy"
+                     style="max-width: 100%; height: auto; border-radius: 5px;">
+                {% endif %}
+                <figcaption><h4>{{ banner.title }}</h4></figcaption>
+            </figure>
+            {% endfor %}
+        </div>
+    </section>
+    {% endif %}
+    
+    {% if featured_products %}
+    <section class="featured-products" style="margin: 30px 0;">
+        <h3>Популярные товары</h3>
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px;">
+            {% for product in featured_products %}
+            <article class="card" 
+                     style="text-align: center;"
+                     itemscope 
+                     itemtype="https://schema.org/Product">
+                
+                {% if product.image %}
+                <figure style="margin: 0;">
+                    <img src="{{ product.image.url }}" 
+                         alt="{{ product.name }}"
+                         itemprop="image"
+                         loading="lazy"
+                         style="width: 100%; height: 200px; object-fit: cover; border-radius: 5px;">
+                </figure>
+                {% else %}
+                <div style="width: 100%; height: 200px; background: #ecf0f1; display: flex; align-items: center; justify-content: center; border-radius: 5px;">
+                    <span style="font-size: 48px;">🐾</span>
+                </div>
+                {% endif %}
+                
+                <h4 style="margin: 10px 0;">
+                    <a href="{% url 'product_detail' product.id %}" 
+                       itemprop="url">
+                        <span itemprop="name">{{ product.name }}</span>
+                    </a>
+                </h4>
+                
+                <p style="font-size: 18px; color: #e67e22; font-weight: bold;"
+                   itemprop="offers" 
+                   itemscope 
+                   itemtype="https://schema.org/Offer">
+                    <span itemprop="price">{{ product.current_price }}</span> 
+                    <span itemprop="priceCurrency" content="BYN">BYN</span>
+                </p>
+                
+                <p style="font-size: 14px; color: #7f8c8d;">
+                    {% if product.stock > 0 %}
+                        <span itemprop="availability" content="https://schema.org/InStock">
+                            В наличии: {{ product.stock }} шт.
+                        </span>
+                    {% else %}
+                        <span itemprop="availability" content="https://schema.org/OutOfStock">
+                            Нет в наличии
+                        </span>
+                    {% endif %}
+                </p>
+                
+                {% if user.is_authenticated and user.customer %}
+                <a href="{% url 'add_to_cart' product.id %}" class="btn">🛒 В корзину</a>
+                {% elif not user.is_authenticated %}
+                <a href="{% url 'login' %}" class="btn">Войти для покупки</a>
+                {% endif %}
+            </article>
+            {% endfor %}
+        </div>
+        <div style="margin-top: 15px; text-align: center;">
+            <a href="{% url 'catalog' %}" class="btn">Смотреть все товары →</a>
+        </div>
+    </section>
+    {% endif %}
+    
+    {% if latest_article %}
+    <section class="latest-news" style="margin: 30px 0;">
+        <h3>📰 Последняя новость</h3>
+        <article class="card" 
+                 itemscope 
+                 itemtype="https://schema.org/Article">
+            
+            {% if latest_article.image %}
+            <figure style="margin: 0 0 10px 0;">
+                <img src="{{ latest_article.image.url }}" 
+                     alt="{{ latest_article.title }}"
+                     itemprop="image"
+                     loading="lazy"
+                     style="max-width: 300px; height: auto; border-radius: 5px;">
+            </figure>
+            {% endif %}
+            
+            <h4 itemprop="headline">{{ latest_article.title }}</h4>
+            <p itemprop="description">{{ latest_article.summary }}</p>
+            <p style="color: #7f8c8d; font-size: 14px;">
+                Опубликовано: 
+                <time datetime="{{ latest_article.published_at|date:'Y-m-d' }}" 
+                      itemprop="datePublished">
+                    {{ latest_article.published_at|date:"d/m/Y" }}
+                </time>
+            </p>
+            <a href="{% url 'news_detail' latest_article.id %}" 
+               class="btn"
+               itemprop="url">Читать далее →</a>
+        </article>
+    </section>
+    {% else %}
+    <p>Новостей пока нет. Добавьте их через <a href="/admin/">админ-панель</a>.</p>
+    {% endif %}
+    
+    {% if partners %}
+    <section class="partners" style="margin: 30px 0;">
+        <h3>Наши партнеры</h3>
+        <div style="display: flex; flex-wrap: wrap; gap: 30px; align-items: center; justify-content: center;">
+            {% for partner in partners %}
+            <a href="{{ partner.website_url }}" 
+               target="_blank"
+               rel="noopener noreferrer"
+               title="{{ partner.name }} — {{ partner.description }}"
+               style="text-decoration: none; text-align: center;"
+               itemscope 
+               itemtype="https://schema.org/Organization">
+                
+                {% if partner.logo %}
+                <figure style="margin: 0;">
+                    <img src="{{ partner.logo.url }}" 
+                         alt="Логотип {{ partner.name }}"
+                         itemprop="logo"
+                         loading="lazy"
+                         style="max-width: 150px; max-height: 80px; object-fit: contain;">
+                    <figcaption style="color: #333; margin-top: 5px;">
+                        <span itemprop="name">{{ partner.name }}</span>
+                    </figcaption>
+                </figure>
+                {% else %}
+                <p style="color: #333;">
+                    <span itemprop="name">{{ partner.name }}</span>
+                </p>
+                {% endif %}
+            </a>
+            {% endfor %}
+        </div>
+    </section>
+    {% endif %}
+    
+    <section class="stats" style="margin: 30px 0;">
+        <h3>Наша статистика</h3>
+        <div style="display: flex; gap: 20px;">
+            <div class="card" style="flex: 1; text-align: center;">
+                <p style="font-size: 36px; font-weight: bold; color: #1abc9c;">{{ total_products }}</p>
+                <p>Товаров в каталоге</p>
+            </div>
+            <div class="card" style="flex: 1; text-align: center;">
+                <p style="font-size: 36px; font-weight: bold; color: #e67e22;">{{ total_sales }}</p>
+                <p>Всего продаж</p>
+            </div>
+        </div>
+    </section>
+    
+    <section class="quick-links" style="margin-top: 30px;">
+        <h3>Быстрые ссылки:</h3>
+        <nav aria-label="Быстрые ссылки">
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                <a href="{% url 'catalog' %}" class="btn">Каталог</a>
+                <a href="{% url 'cart' %}" class="btn">Корзина</a>
+                <a href="{% url 'promo_codes' %}" class="btn">Промокоды</a>
+                <a href="{% url 'weather' %}" class="btn">Погода</a>
+                <a href="{% url 'currency_rates' %}" class="btn">Курсы валют</a>
+                <a href="{% url 'about' %}" class="btn">О нас</a>
+                <a href="{% url 'contacts' %}" class="btn">Контакты</a>
+            </div>
+        </nav>
+    </section>
+    
+</article>
+{% endblock %}

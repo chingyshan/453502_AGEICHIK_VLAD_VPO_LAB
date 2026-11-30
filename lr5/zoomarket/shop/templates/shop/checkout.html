@@ -1,0 +1,209 @@
+{% extends 'shop/base.html' %}
+
+{% block title %}Оформление заказа | ZOOMARKET{% endblock %}
+
+{% block content %}
+<article>
+    <header>
+        <h2>💳 Оформление заказа</h2>
+        <p>
+            Дата: <time datetime="{% now 'Y-m-d' %}">{% now "d/m/Y" %}</time>
+        </p>
+    </header>
+    
+    {% if cart_items %}
+    <section>
+        <h3>📋 Ваш заказ:</h3>
+        
+        <table>
+            <caption>Товары в заказе</caption>
+            <thead>
+                <tr>
+                    <th id="product" scope="col">Товар</th>
+                    <th id="quantity" scope="col">Количество</th>
+                    <th id="price" scope="col">Цена</th>
+                    <th id="total" scope="col">Сумма</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in cart_items %}
+                <tr data-product-id="{{ item.product.id }}">
+                    <td headers="product">{{ item.product.name }}</td>
+                    <td headers="quantity">{{ item.quantity }} шт.</td>
+                    <td headers="price">{{ item.product.current_price }} BYN</td>
+                    <td headers="total">{{ item.total_cost }} BYN</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+            <tfoot>
+                <tr>
+                    <td colspan="3" style="text-align: right;">
+                        <strong>Итого к оплате:</strong>
+                    </td>
+                    <td>
+                        <strong style="font-size: 20px; color: #e67e22;">
+                            {{ total_cost }} BYN
+                        </strong>
+                    </td>
+                </tr>
+            </tfoot>
+        </table>
+    </section>
+    
+<section style="margin-top: 30px;">
+    <h3>📝 Данные для оформления:</h3>
+    
+    <form method="post" id="checkout-form" data-form="checkout" spellcheck="true">
+        {% csrf_token %}
+        
+        <input type="hidden" name="form_step" value="checkout" hidden>
+        
+        <fieldset style="border: 1px solid #ccc; padding: 15px; margin-bottom: 20px; border-radius: 5px;">
+            <legend style="font-weight: bold; padding: 0 10px;">👤 Личная информация</legend>
+            
+            <div style="margin-bottom: 15px;">
+                <label for="customer_name">Имя *</label>
+                <input type="text" 
+                       name="customer_name" 
+                       id="customer_name" 
+                       required
+                       placeholder="Иван Иванов"
+                       minlength="2"
+                       maxlength="100"
+                       value="{{ user.get_full_name|default:'' }}"
+                       aria-required="true"
+                       tabindex="1"
+                       autocomplete="name"
+                       spellcheck="true">
+            </div>
+            
+            <div style="margin-bottom: 15px;">
+                <label for="customer_phone">Телефон *</label>
+                <input type="tel" 
+                       name="customer_phone" 
+                       id="customer_phone" 
+                       required
+                       placeholder="+375 (29) XXX-XX-XX"
+                       pattern="\+375 \((25|29|33|44)\) \d{3}-\d{2}-\d{2}"
+                       title="Формат: +375 (29) 123-45-67"
+                       value="{{ user.customer.phone|default:'' }}"
+                       aria-required="true"
+                       tabindex="2"
+                       autocomplete="tel"
+                       translate="no">
+            </div>
+            
+            <div>
+                <label for="customer_email">Email</label>
+                <input type="email" 
+                       name="customer_email" 
+                       id="customer_email" 
+                       placeholder="example@mail.com"
+                       value="{{ user.email|default:'' }}"
+                       tabindex="3"
+                       autocomplete="email"
+                       translate="no">
+            </div>
+        </fieldset>
+
+        <fieldset style="border: 1px solid #ccc; padding: 15px; margin-bottom: 20px; border-radius: 5px;">
+            <legend style="font-weight: bold; padding: 0 10px;">🚚 Доставка и бонусы</legend>
+            
+            <div style="margin-bottom: 15px;">
+                <label for="pickup_point">Точка самовывоза</label>
+                <select name="pickup_point" id="pickup_point" tabindex="4">
+                    <option value="">Выберите точку самовывоза</option>
+                    {% for point in pickup_points %}
+                    <option value="{{ point.id }}" data-address="{{ point.address }}">
+                        {{ point.name }} — {{ point.address }} ({{ point.working_hours }})
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+            
+            <div style="margin-bottom: 15px;">
+                <label for="promo_code">Промокод (если есть)</label>
+                <input type="text" 
+                       name="promo_code" 
+                       id="promo_code" 
+                       list="promo-list"
+                       placeholder="Выберите из списка или введите свой"
+                       maxlength="50"
+                       autocomplete="off"
+                       tabindex="5"
+                       translate="no">
+                
+                <datalist id="promo-list">
+                    <option value="SALE10">Скидка 10% на всё</option>
+                    <option value="SUMMER2026">Летняя распродажа -15%</option>
+                    <option value="ZOOMARKET">Скидка для новых клиентов</option>
+                </datalist>
+            </div>
+            
+            
+            <div>
+                <label for="comment">Комментарий к заказу</label>
+                <textarea name="comment" 
+                          id="comment" 
+                          rows="3" 
+                          placeholder="Дополнительная информация"
+                          maxlength="500"
+                          tabindex="6"
+                          spellcheck="true"></textarea>
+            </div>
+        </fieldset>
+
+        <fieldset style="border: 1px solid #ccc; padding: 15px; margin-bottom: 20px; border-radius: 5px;">
+            <legend style="font-weight: bold; padding: 0 10px;">💳 Способ оплаты</legend>
+            
+            <div>
+                <input type="radio" 
+                       name="payment_method" 
+                       id="cash" 
+                       value="cash" 
+                       checked
+                       tabindex="7">
+                <label for="cash" style="display: inline; margin-left: 5px;">
+                    💵 Наличными при получении
+                </label>
+            </div>
+            <div style="margin-top: 10px;">
+                <input type="radio" 
+                       name="payment_method" 
+                       id="card" 
+                       value="card"
+                       tabindex="8">
+                <label for="card" style="display: inline; margin-left: 5px;">
+                    💳 Банковской картой онлайн
+                </label>
+            </div>
+        </fieldset>
+        
+        <div style="margin-top: 30px; display: flex; gap: 10px; flex-wrap: wrap;">
+            <a href="{% url 'cart' %}" class="btn" tabindex="9">← Вернуться в корзину</a>
+            <button type="submit" 
+                    class="btn" 
+                    style="background: #27ae60; font-size: 18px; padding: 15px 30px;"
+                    tabindex="10">
+                ✅ Подтвердить и оплатить
+            </button>
+        </div>
+    </form>
+</section>
+    
+    <section style="margin-top: 30px;">
+        <h3>🔒 Безопасность платежей</h3>
+        <blockquote>
+            <p>Все платежи защищены. Мы используем шифрование данных.</p>
+            <cite>— Служба безопасности ZOOMARKET</cite>
+        </blockquote>
+    </section>
+    
+    {% else %}
+    <section>
+        <p>Ваша корзина пуста.</p>
+        <a href="{% url 'catalog' %}" class="btn">Перейти в каталог</a>
+    </section>
+    {% endif %}
+</article>
+{% endblock %}

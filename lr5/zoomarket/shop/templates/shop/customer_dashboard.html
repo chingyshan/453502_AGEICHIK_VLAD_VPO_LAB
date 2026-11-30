@@ -1,0 +1,31 @@
+{% extends 'shop/base.html' %}
+{% block title %}Личный кабинет | ZOOMARKET{% endblock %}
+{% block content %}
+<h2>🛒 Личный кабинет: {{ customer.user.get_full_name }}</h2>
+<p><b>Телефон:</b> {{ customer.phone }}</p>
+<p><b>Статус:</b> {% if customer.is_regular %}Постоянный клиент{% else %}Обычный клиент{% endif %}</p>
+<p><b>Общая сумма покупок:</b> {{ total_spent|default:0 }} BYN</p>
+
+<h3>Мои покупки:</h3>
+<table>
+    <tr><th>Товар</th><th>Кол-во</th><th>Цена/ед</th><th>Сумма</th><th>Дата</th></tr>
+    {% for sale in purchases %}
+    <tr>
+        <td>{{ sale.product.name }}</td>
+        <td>{{ sale.quantity }}</td>
+        <td>{{ sale.price_per_unit }} BYN</td>
+        <td>{{ sale.total_cost }} BYN</td>
+        <td>{{ sale.sale_date|date:"d/m/Y" }}</td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="5">Покупок пока нет.</td></tr>
+    {% endfor %}
+</table>
+
+<h3>Точки самовывоза:</h3>
+<ul>
+    {% for point in pickup_points %}
+    <li>{{ point.name }} — {{ point.address }} ({{ point.working_hours }})</li>
+    {% endfor %}
+</ul>
+{% endblock %}

@@ -1,0 +1,15 @@
+# Статический анализ кода (ЛР5). Запуск: venv\Scripts\ruff check .
+line-length = 100
+extend-exclude = ["venv", "htmlcov", "**/migrations/**", "qa/tmp"]
+
+[lint]
+# E/W — стиль PEP 8 (pycodestyle), F — ошибки (pyflakes), B — потенциальные баги (bugbear),
+# SIM — упрощения, UP — устаревший синтаксис
+select = ["E", "W", "F", "B", "SIM", "UP"]
+
+[lint.per-file-ignores]
+# в тестах длинные строки с данными и сравнения по месту допустимы
+"**/tests/*" = ["E501"]
+# скрипты QA содержат длинные тексты тест-кейсов и JavaScript-проверки Postman:
+# перенос строк внутри этих текстов ухудшает читаемость
+"qa/**" = ["E501"]

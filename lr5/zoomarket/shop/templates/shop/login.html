@@ -1,0 +1,11 @@
+{% extends 'shop/base.html' %}
+{% block title %}Вход | ZOOMARKET{% endblock %}
+{% block content %}
+<h2>🔑 Вход в систему</h2>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn">Войти</button>
+</form>
+<p>Нет аккаунта? <a href="{% url 'register_customer' %}">Зарегистрироваться</a></p>
+{% endblock %}

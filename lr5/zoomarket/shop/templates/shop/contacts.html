@@ -1,0 +1,175 @@
+{% extends 'shop/base.html' %}
+
+{% block title %}Контакты | ZOOMARKET{% endblock %}
+
+{% block content %}
+<article data-page="contacts">
+    <header style="margin-bottom: 20px;">
+        <h2>📞 Контакты</h2>
+        <p>
+            Свяжитесь с нами — мы всегда рады помочь!
+        </p>
+    </header>
+    
+    <section>
+        <h3>👥 Наши сотрудники</h3>
+        
+        {% if contacts %}
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; margin-top: 15px;">
+            {% for contact in contacts %}
+            <article class="card" 
+                     style="text-align: center;"
+                     itemscope 
+                     itemtype="https://schema.org/Person"
+                     data-contact-id="{{ contact.id }}"
+                     data-position="{{ contact.position }}"
+                     draggable="true"
+                     title="Перетащите карточку">
+                
+                {% if contact.photo %}
+                <figure style="margin: 0 0 10px 0;">
+                    <img src="{{ contact.photo.url }}" 
+                         alt="Фото {{ contact.name }}"
+                         itemprop="image"
+                         loading="lazy"
+                         style="width: 150px; height: 150px; border-radius: 50%; object-fit: cover;">
+                </figure>
+                {% else %}
+                <div style="width: 150px; height: 150px; border-radius: 50%; background: #ecf0f1; display: flex; align-items: center; justify-content: center; margin: 0 auto 10px;">
+                    <span style="font-size: 64px;">👤</span>
+                </div>
+                {% endif %}
+                
+                <h4 itemprop="name" 
+                    style="margin: 5px 0;"
+                    translate="no">
+                    {{ contact.name }}
+                </h4>
+                
+                <p itemprop="jobTitle" 
+                   style="color: #1abc9c; font-weight: bold; margin: 5px 0;"
+                   translate="yes">
+                    {{ contact.position }}
+                </p>
+                
+                <p style="margin: 5px 0;">
+                    📱 
+                    <a href="tel:{{ contact.phone|cut:' '|cut:'('|cut:')'|cut:'-' }}" 
+                       itemprop="telephone"
+                       style="text-decoration: none;"
+                       translate="no">
+                        {{ contact.phone }}
+                    </a>
+                </p>
+                
+                <p style="margin: 5px 0;">
+                    ✉️ 
+                    <span itemprop="email" content="{{ contact.email }}"></span>
+                    <a href="mailto:{{ contact.email }}" 
+                       style="text-decoration: none;"
+                       dir="ltr"
+                       translate="no"
+                       spellcheck="false">
+                        {{ contact.email }}
+                    </a>
+                </p>
+            </article>
+            {% endfor %}
+        </div>
+        {% else %}
+        <p>Информация о сотрудниках будет добавлена позже.</p>
+        {% endif %}
+    </section>
+    
+    {% if pickup_points %}
+    <section style="margin-top: 30px;">
+        <h3>📍 Точки самовывоза</h3>
+        
+        <table>
+            <caption>Наши точки самовывоза</caption>
+            <thead>
+                <tr>
+                    <th id="name" scope="col">Название</th>
+                    <th id="address" scope="col">Адрес</th>
+                    <th id="hours" scope="col">Часы работы</th>
+                    <th id="phone" scope="col">Телефон</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for point in pickup_points %}
+                <tr data-point-id="{{ point.id }}">
+                    <td headers="name"><strong>{{ point.name }}</strong></td>
+                    <td headers="address">
+                        <address style="margin: 0;">{{ point.address }}</address>
+                    </td>
+                    <td headers="hours">
+                        <time datetime="09:00">9:00</time> - <time datetime="21:00">21:00</time>
+                    </td>
+                    <td headers="phone">
+                        <a href="tel:{{ point.phone|cut:' '|cut:'('|cut:')'|cut:'-' }}" translate="no">{{ point.phone }}</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </section>
+    {% endif %}
+    
+    <section style="margin-top: 30px;">
+        <h3>💬 Напишите нам</h3>
+        
+        <form method="post" action="#" data-form="feedback" spellcheck="true">
+            {% csrf_token %}
+            
+            <div>
+                <label for="contact_name">Ваше имя *</label>
+                <input type="text" 
+                       name="contact_name" 
+                       id="contact_name" 
+                       required
+                       placeholder="Ваше имя"
+                       minlength="2"
+                       maxlength="100"
+                       tabindex="1"
+                       autocomplete="name">
+            </div>
+            
+            <div>
+                <label for="contact_email">Ваш email *</label>
+                <input type="email" 
+                       name="contact_email" 
+                       id="contact_email" 
+                       required
+                       placeholder="example@mail.com"
+                       tabindex="2"
+                       autocomplete="email"
+                       translate="no">
+            </div>
+            
+            <div>
+                <label for="contact_message">Сообщение *</label>
+                <textarea name="contact_message" 
+                          id="contact_message" 
+                          rows="5" 
+                          required
+                          placeholder="Ваше сообщение"
+                          minlength="10"
+                          maxlength="1000"
+                          tabindex="3"
+                          spellcheck="true"></textarea>
+            </div>
+            
+            <button type="submit" class="btn" tabindex="4">📨 Отправить</button>
+        </form>
+    </section>
+    
+    <section style="margin-top: 30px; padding-top: 20px; border-top: 1px solid #eee;">
+        <nav aria-label="Навигация по контактам">
+            <a href="{% url 'index' %}" class="btn" title="На главную">← На главную</a>
+            <a href="{% url 'about' %}" class="btn" title="О компании">О компании</a>
+            <a href="{% url 'vacancies' %}" class="btn" title="Вакансии">Вакансии</a>
+        </nav>
+    </section>
+    
+</article>
+{% endblock %}

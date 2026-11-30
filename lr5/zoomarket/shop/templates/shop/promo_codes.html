@@ -1,0 +1,126 @@
+{% extends 'shop/base.html' %}
+
+{% block title %}Промокоды | ZOOMARKET{% endblock %}
+
+{% block content %}
+<article>
+    <header>
+        <h2>🎫 Промокоды и купоны</h2>
+        <p>
+            Скидки и специальные предложения для наших клиентов
+        </p>
+    </header>
+    
+    <section>
+        <h3>✅ Действующие промокоды</h3>
+        
+        {% if promo_codes %}
+        <table>
+            <caption>Активные промокоды</caption>
+            <thead>
+                <tr>
+                    <th id="code" scope="col">Код</th>
+                    <th id="discount" scope="col">Скидка</th>
+                    <th id="valid" scope="col">Срок действия</th>
+                    <th id="conditions" scope="col">Условия</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for promo in promo_codes %}
+                <tr itemscope itemtype="https://schema.org/Offer">
+                    <td headers="code">
+                        <strong style="font-size: 18px; color: #e67e22;" 
+                                itemprop="name">
+                            {{ promo.code }}
+                        </strong>
+                    </td>
+                    
+                    <td headers="discount">
+                        <span itemprop="price">
+                            {{ promo.discount_percent }}%
+                        </span>
+                    </td>
+                    
+                    <td headers="valid">
+                        с 
+                        <time datetime="{{ promo.valid_from|date:'Y-m-d' }}">
+                            {{ promo.valid_from|date:"d/m/Y" }}
+                        </time>
+                        по 
+                        <time datetime="{{ promo.valid_to|date:'Y-m-d' }}">
+                            {{ promo.valid_to|date:"d/m/Y" }}
+                        </time>
+                    </td>
+                    
+                    <td headers="conditions">
+                        {% if promo.min_order_amount > 0 %}
+                            Мин. заказ: {{ promo.min_order_amount }} BYN
+                        {% else %}
+                            Без минимальной суммы
+                        {% endif %}
+                        
+                        {% if promo.for_regular_customers_only %}
+                            <br><small>Только для постоянных клиентов</small>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p>Действующих промокодов нет.</p>
+        {% endif %}
+    </section>
+    
+    <section style="margin-top: 30px;">
+        <h3>📦 Архив промокодов</h3>
+        
+        <ul>
+            <li><del>SUMMER2025</del> — 15% скидка (истек)</li>
+            <li><del>NEWYEAR2026</del> — 25% скидка (истек)</li>
+        </ul>
+        
+        <p style="color: #7f8c8d;">
+            <abbr title="Примечание">ℹ️</abbr> 
+            Промокоды из архива не действуют.
+        </p>
+    </section>
+    
+    <section style="margin-top: 30px;">
+        <h3>📖 Как использовать промокод</h3>
+        
+        <ol>
+            <li>Выберите товары в каталоге</li>
+            <li>Добавьте их в корзину</li>
+            <li>При оформлении заказа введите код в поле "Промокод"</li>
+            <li>Скидка применится автоматически</li>
+        </ol>
+    </section>
+    
+    <section style="margin-top: 30px;">
+        <h3>📋 Условия использования</h3>
+        
+        <ul>
+            <li>Один промокод на один заказ</li>
+            <li>Промокоды не суммируются</li>
+            <li>Срок действия ограничен</li>
+            <li>Компания оставляет за собой право изменить условия</li>
+        </ul>
+    </section>
+    
+    <section style="margin-top: 30px;">
+        <blockquote>
+            <p>"Лучшая скидка — это скидка для наших любимых клиентов!"</p>
+            <cite>— Отдел маркетинга ZOOMARKET</cite>
+        </blockquote>
+    </section>
+    
+    <section style="margin-top: 30px;">
+        <nav aria-label="Навигация">
+            <a href="{% url 'catalog' %}" class="btn">🛍️ Перейти в каталог</a>
+            <a href="{% url 'cart' %}" class="btn">🛒 В корзину</a>
+        </nav>
+    </section>
+    
+</article>
+{% endblock %}
